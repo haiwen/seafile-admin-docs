@@ -2,14 +2,14 @@
   {
     "version": "14.0",
     "title": "14.0",
-    "aliases": []
+    "aliases": [
+      "latest"
+    ]
   },
   {
     "version": "13.0",
     "title": "13.0",
-    "aliases": [
-      "latest"
-    ]
+    "aliases": []
   },
   {
     "version": "12.0",
