@@ -27,6 +27,13 @@ def parse_scan(output, accept_clean):
     # Based on observed CLI text, not a documented result schema. Never infer a
     # verdict from the exit code or from the device-wide protection history.
     output = output.strip()
+    # Remove the known MDE progress display and ANSI cursor-control sequence.
+    progress = re.compile(
+        r'\AScan is running\n[ \t]*0 file\(s\) scanned\n'
+        r'[ \t]*0 threat\(s\) detected\r?\n?'
+        r'\x1b\[2A\x1b\[2K'
+    )
+    output = progress.sub('', output, count=1)
     summary = SCAN_SUMMARY.match(output)
     if summary is None or summary[1] != '1':
         return ERROR
