@@ -1,10 +1,12 @@
+COMPOSE_FILE='md-server.yml'
+COMPOSE_PATH_SEPARATOR=','
+
 # metadata server basic variables
 MD_IMAGE=seafileltd/seafile-md-server:13.0-latest
 JWT_PRIVATE_KEY=
 MD_PORT=8084 # not recommond to modify
 MD_LOG_LEVEL=info
 MD_MAX_CACHE_SIZE=1GB
-MD_DATA=/opt/md-data
 
 # for MySQL
 SEAFILE_MYSQL_DB_HOST=
@@ -26,7 +28,7 @@ S3_AWS_REGION=
 S3_USE_HTTPS=true
 S3_PATH_STYLE_REQUEST=false
 S3_KEY_ID=
-S3_KEY=
+S3_SECRET_KEY
 S3_USE_V4_SIGNATURE=true
 S3_SSE_C_KEY=
 
