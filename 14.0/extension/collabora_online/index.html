@@ -10,13 +10,13 @@
         <meta name="author" content="seafile">
       
       
-        <link rel="canonical" href="https://haiwen.github.io/seafile-admin-docs/14.0/extension/virus_scan_with_microsoft_defender/">
+        <link rel="canonical" href="https://haiwen.github.io/seafile-admin-docs/14.0/extension/collabora_online/">
       
       
-        <link rel="prev" href="../virus_scan_with_kav4fs/">
+        <link rel="prev" href="../fuse/">
       
       
-        <link rel="next" href="../../config/ldap_in_ce/">
+        <link rel="next" href="../only_office/">
       
       
         
@@ -27,7 +27,7 @@
     
     
       
-        <title>Virus scan with Microsoft Defender - Seafile Admin Manual</title>
+        <title>Collabora Online Integration - Seafile Admin Manual</title>
       
     
     
@@ -80,7 +80,7 @@
     <div data-md-component="skip">
       
         
-        <a href="#virus-scan-with-microsoft-defender" class="md-skip">
+        <a href="#integrate-seafile-with-collabora-online" class="md-skip">
           Skip to content
         </a>
       
@@ -117,7 +117,7 @@
         <div class="md-header__topic" data-md-component="header-topic">
           <span class="md-ellipsis">
             
-              Virus scan with Microsoft Defender
+              Collabora Online Integration
             
           </span>
         </div>
@@ -2623,6 +2623,8 @@
                 
   
   
+    
+  
   
   
     
@@ -2638,11 +2640,11 @@
       
     
     
-    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4_3" >
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4_3" checked>
         
           
           <label class="md-nav__link" for="__nav_4_3" id="__nav_4_3_label" tabindex="">
@@ -2663,7 +2665,7 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_4_3_label" aria-expanded="false">
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_4_3_label" aria-expanded="true">
           <label class="md-nav__title" for="__nav_4_3">
             <span class="md-nav__icon md-icon"></span>
             
@@ -2678,10 +2680,37 @@
                 
   
   
+    
   
   
-    <li class="md-nav__item">
-      <a href="../libreoffice_online/" class="md-nav__link">
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Collabora Online Integration
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
         
   
   
@@ -2697,6 +2726,98 @@
   
 
       </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#set-up-collabora-online" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Set up Collabora Online
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#config-seafile" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Config Seafile
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#trouble-shooting" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Trouble shooting
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#faq" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        FAQ
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="FAQ">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#about-logs" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        About logs
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#collabora-online-server-on-a-standalone-node" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Collabora Online server on a standalone node
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
     </li>
   
 
@@ -2861,8 +2982,6 @@
                 
   
   
-    
-  
   
   
     
@@ -2878,11 +2997,11 @@
       
     
     
-    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4_5" checked>
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4_5" >
         
           
           <label class="md-nav__link" for="__nav_4_5" id="__nav_4_5_label" tabindex="">
@@ -2903,7 +3022,7 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_4_5_label" aria-expanded="true">
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_4_5_label" aria-expanded="false">
           <label class="md-nav__title" for="__nav_4_5">
             <span class="md-nav__icon md-icon"></span>
             
@@ -3001,114 +3120,6 @@
   
 
       </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-    
-  
-  
-  
-    <li class="md-nav__item md-nav__item--active">
-      
-      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
-      
-      
-        
-      
-      
-        <label class="md-nav__link md-nav__link--active" for="__toc">
-          
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Virus scan with Microsoft Defender
-  
-
-    
-  </span>
-  
-  
-
-          <span class="md-nav__icon md-icon"></span>
-        </label>
-      
-      <a href="./" class="md-nav__link md-nav__link--active">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Virus scan with Microsoft Defender
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-      
-        
-
-<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
-  
-  
-  
-    
-  
-  
-    <label class="md-nav__title" for="__toc">
-      <span class="md-nav__icon md-icon"></span>
-      Table of contents
-    </label>
-    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
-      
-        <li class="md-nav__item">
-  <a href="#set-up-the-linux-host" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Set up the Linux host
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#configure-the-seafile-container" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Configure the Seafile container
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#test-and-enable-scanning" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Test and enable scanning
-      
-    </span>
-  </a>
-  
-</li>
-      
-    </ul>
-  
-</nav>
-      
     </li>
   
 
@@ -6015,10 +6026,10 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
-  <a href="#set-up-the-linux-host" class="md-nav__link">
+  <a href="#set-up-collabora-online" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Set up the Linux host
+        Set up Collabora Online
       
     </span>
   </a>
@@ -6026,10 +6037,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#configure-the-seafile-container" class="md-nav__link">
+  <a href="#config-seafile" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Configure the Seafile container
+        Config Seafile
       
     </span>
   </a>
@@ -6037,13 +6048,52 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#test-and-enable-scanning" class="md-nav__link">
+  <a href="#trouble-shooting" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Test and enable scanning
+        Trouble shooting
       
     </span>
   </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#faq" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        FAQ
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="FAQ">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#about-logs" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        About logs
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#collabora-online-server-on-a-standalone-node" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Collabora Online server on a standalone node
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
   
 </li>
       
@@ -6067,52 +6117,114 @@
   
 
 
-<h1 id="virus-scan-with-microsoft-defender">Virus scan with Microsoft Defender<a class="headerlink" href="#virus-scan-with-microsoft-defender" title="Permanent link">&para;</a></h1>
-<p>Seafile Pro can use Microsoft Defender for Endpoint on the Linux host for <a href="../virus_scan/">background virus scans</a>.</p>
-<h2 id="set-up-the-linux-host">Set up the Linux host<a class="headerlink" href="#set-up-the-linux-host" title="Permanent link">&para;</a></h2>
-<p>Install and onboard <a href="https://learn.microsoft.com/en-us/defender-endpoint/mde-linux-prerequisites">Microsoft Defender for Endpoint on Linux</a>, then check <code>mdatp health</code>. Download <a href="../../repo/docker/pro/defender/defender_scand.py">defender_scand.py</a> on the host.</p>
-<div class="highlight"><pre><span></span><code>wget<span class="w"> </span>https://manual.seafile.com/14.0/repo/docker/pro/defender/defender_scand.py
+<h1 id="integrate-seafile-with-collabora-online">Integrate Seafile with Collabora Online<a class="headerlink" href="#integrate-seafile-with-collabora-online" title="Permanent link">&para;</a></h1>
+<h2 id="set-up-collabora-online">Set up Collabora Online<a class="headerlink" href="#set-up-collabora-online" title="Permanent link">&para;</a></h2>
+<div class="admonition tip">
+<p class="admonition-title">Deployment Tips</p>
+<p>This guide installs Collabora Online as a separate container on the same Docker host as Seafile. <strong>Make sure the host has sufficient CPU cores and RAM.</strong></p>
+<p>To install on another host, see <a href="#collabora-online-server-on-a-standalone-node">Collabora Online server on a standalone node</a>.</p>
+</div>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>To integrate <em>Collabora Online</em> with Seafile, you have to enable <strong>HTTPS</strong> in your Seafile server:</p>
+<div class="tabbed-set tabbed-alternate" data-tabs="1:2"><input checked="checked" id="__tabbed_1_1" name="__tabbed_1" type="radio" /><input id="__tabbed_1_2" name="__tabbed_1" type="radio" /><div class="tabbed-labels"><label for="__tabbed_1_1">Deploy in Docker</label><label for="__tabbed_1_2">Deploy from binary packages</label></div>
+<div class="tabbed-content">
+<div class="tabbed-block">
+<p>Modify <code>.env</code> file:</p>
+<div class="highlight"><pre><span></span><code><span class="nv">SEAFILE_SERVER_PROTOCOL</span><span class="o">=</span>https
 </code></pre></div>
-<p>Use Python 3.8 or later and an account that can run <code>mdatp</code> scans. Generate a token and set <code>MDE_SCAN_HOST</code> to a private IPv4 address on the host that the Seafile container can reach.</p>
-<div class="highlight"><pre><span></span><code><span class="nb">export</span><span class="w"> </span><span class="nv">MDE_SCAN_TOKEN</span><span class="o">=</span><span class="s2">"</span><span class="k">$(</span>python3<span class="w"> </span>-c<span class="w"> </span><span class="s1">'import secrets; print(secrets.token_hex(32))'</span><span class="k">)</span><span class="s2">"</span>
-<span class="nb">export</span><span class="w"> </span><span class="nv">MDE_SCAN_HOST</span><span class="o">=</span><span class="s2">"&lt;host private IPv4 address&gt;"</span>
+</div>
+<div class="tabbed-block">
+<p>Please follow the links to enable https by <a href="../../setup_binary/https_with_nginx/">Nginx</a></p>
+</div>
+</div>
+</div>
+</div>
+<p>Download the <code>collabora.yml</code></p>
+<div class="highlight"><pre><span></span><code>wget<span class="w"> </span>https://manual.seafile.com/14.0/repo/docker/collabora.yml
 </code></pre></div>
-<p>Save the token for Docker Compose and reuse it when restarting the service.</p>
-<p>Before starting the service, run <code>LC_ALL=C mdatp scan custom --path /path/to/test-file</code> for a known-clean file and for a file your Defender policy skips. Confirm Defender counts the clean file as scanned and reports the other file as skipped or unscanned. Then start the service from the same shell.</p>
-<div class="highlight"><pre><span></span><code>install<span class="w"> </span>-d<span class="w"> </span>-m<span class="w"> </span><span class="m">0700</span><span class="w"> </span><span class="s2">"</span><span class="nv">$HOME</span><span class="s2">/mde-spool"</span>
-python3<span class="w"> </span>defender_scand.py<span class="w"> </span>--bind<span class="w"> </span><span class="s2">"</span><span class="nv">$MDE_SCAN_HOST</span><span class="s2">"</span><span class="w"> </span><span class="se">\</span>
-<span class="w">    </span>--spool-dir<span class="w"> </span><span class="s2">"</span><span class="nv">$HOME</span><span class="s2">/mde-spool"</span><span class="w"> </span>--accept-clean
+<p>Insert <code>collabora.yml</code> to field <code>COMPOSE_FILE</code> lists (i.e., <code>COMPOSE_FILE='...,collabora.yml'</code>) and add the relative options in <code>.env</code></p>
+<div class="highlight"><pre><span></span><code><span class="nv">COLLABORA_IMAGE</span><span class="o">=</span>collabora/code:24.04.5.1.1<span class="w"> </span><span class="c1"># Collabora Online image</span>
+<span class="nv">COLLABORA_PORT</span><span class="o">=</span><span class="m">6232</span><span class="w"> </span><span class="c1"># expose port</span>
+<span class="nv">COLLABORA_USERNAME</span><span class="o">=</span>&lt;your<span class="w"> </span>Collabora<span class="w"> </span>Online<span class="w"> </span>admin<span class="w"> </span>username&gt;
+<span class="nv">COLLABORA_PASSWORD</span><span class="o">=</span>&lt;your<span class="w"> </span>Collabora<span class="w"> </span>Online<span class="w"> </span>admin<span class="w"> </span>password&gt;
+<span class="nv">COLLABORA_ENABLE_ADMIN_CONSOLE</span><span class="o">=</span><span class="nb">true</span><span class="w"> </span><span class="c1"># enable admin console or not</span>
+<span class="nv">COLLABORA_REMOTE_FONT</span><span class="o">=</span><span class="w"> </span><span class="c1"># remote font url</span>
+<span class="nv">COLLABORA_ENABLE_FILE_LOGGING</span><span class="o">=</span><span class="nb">false</span><span class="w"> </span><span class="c1"># use file logs or not, see FAQ</span>
 </code></pre></div>
-<p>Keep the service running. The connection carries file contents and the token over plain HTTP. Restrict access to port <code>8080</code> to your Seafile deployment on a trusted private network.</p>
-<h2 id="configure-the-seafile-container">Configure the Seafile container<a class="headerlink" href="#configure-the-seafile-container" title="Permanent link">&para;</a></h2>
-<p>In the directory containing <code>seafile-server.yml</code>, download <a href="../../repo/docker/pro/defender/scan.py">scan.py</a>.</p>
-<div class="highlight"><pre><span></span><code>wget<span class="w"> </span>https://manual.seafile.com/14.0/repo/docker/pro/defender/scan.py
+<h2 id="config-seafile">Config Seafile<a class="headerlink" href="#config-seafile" title="Permanent link">&para;</a></h2>
+<p>Add following config option to seahub_settings.py:</p>
+<div class="highlight"><pre><span></span><code><span class="n">OFFICE_SERVER_TYPE</span> <span class="o">=</span> <span class="s1">'CollaboraOffice'</span>
+<span class="n">ENABLE_OFFICE_WEB_APP</span> <span class="o">=</span> <span class="kc">True</span>
+<span class="n">OFFICE_WEB_APP_BASE_URL</span> <span class="o">=</span> <span class="s1">'http://collabora:9980/hosting/discovery'</span>
+
+<span class="c1"># Expiration of WOPI access token</span>
+<span class="c1"># WOPI access token is a string used by Seafile to determine the file's</span>
+<span class="c1"># identity and permissions when viewing it with Collabora Online.</span>
+<span class="c1"># And for security reason, this token should expire after a set time period</span>
+<span class="n">WOPI_ACCESS_TOKEN_EXPIRATION</span> <span class="o">=</span> <span class="mi">30</span> <span class="o">*</span> <span class="mi">60</span>   <span class="c1"># seconds</span>
+
+<span class="c1"># List of file formats to preview with Collabora Online.</span>
+<span class="c1"># Only include extensions that your Collabora Online server supports.</span>
+<span class="n">OFFICE_WEB_APP_FILE_EXTENSION</span> <span class="o">=</span> <span class="p">(</span><span class="s1">'odp'</span><span class="p">,</span> <span class="s1">'ods'</span><span class="p">,</span> <span class="s1">'odt'</span><span class="p">,</span> <span class="s1">'xls'</span><span class="p">,</span> <span class="s1">'xlsb'</span><span class="p">,</span> <span class="s1">'xlsm'</span><span class="p">,</span> <span class="s1">'xlsx'</span><span class="p">,</span><span class="s1">'ppsx'</span><span class="p">,</span> <span class="s1">'ppt'</span><span class="p">,</span> <span class="s1">'pptm'</span><span class="p">,</span> <span class="s1">'pptx'</span><span class="p">,</span> <span class="s1">'doc'</span><span class="p">,</span> <span class="s1">'docm'</span><span class="p">,</span> <span class="s1">'docx'</span><span class="p">)</span>
+
+<span class="c1"># Enable editing files with Collabora Online</span>
+<span class="n">ENABLE_OFFICE_WEB_APP_EDIT</span> <span class="o">=</span> <span class="kc">True</span>
+
+<span class="c1"># List of file formats to edit with Collabora Online</span>
+<span class="n">OFFICE_WEB_APP_EDIT_FILE_EXTENSION</span> <span class="o">=</span> <span class="p">(</span><span class="s1">'odp'</span><span class="p">,</span> <span class="s1">'ods'</span><span class="p">,</span> <span class="s1">'odt'</span><span class="p">,</span> <span class="s1">'xls'</span><span class="p">,</span> <span class="s1">'xlsb'</span><span class="p">,</span> <span class="s1">'xlsm'</span><span class="p">,</span> <span class="s1">'xlsx'</span><span class="p">,</span><span class="s1">'ppsx'</span><span class="p">,</span> <span class="s1">'ppt'</span><span class="p">,</span> <span class="s1">'pptm'</span><span class="p">,</span> <span class="s1">'pptx'</span><span class="p">,</span> <span class="s1">'doc'</span><span class="p">,</span> <span class="s1">'docm'</span><span class="p">,</span> <span class="s1">'docx'</span><span class="p">)</span>
 </code></pre></div>
-<p>In the Compose <code>.env</code> file, set <code>MDE_SCAN_HOST</code> and <code>MDE_SCAN_TOKEN</code> to the same values used on the host. Add the volume and environment entries to the existing <code>seafile</code> service in <code>seafile-server.yml</code>.</p>
-<div class="highlight"><pre><span></span><code><span class="nt">services</span><span class="p">:</span>
-<span class="w">  </span><span class="nt">seafile</span><span class="p">:</span>
-<span class="w">    </span><span class="nt">volumes</span><span class="p">:</span>
-<span class="w">      </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">./scan.py:/opt/av/scan.py:ro</span>
-<span class="w">    </span><span class="nt">environment</span><span class="p">:</span>
-<span class="w">      </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">MDE_SCAN_URL=http://${MDE_SCAN_HOST}:8080/scan</span>
-<span class="w">      </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">MDE_SCAN_TOKEN=${MDE_SCAN_TOKEN}</span>
+<p>Then restart Seafile.</p>
+<p>Open an office file in the Seafile web interface to see the preview rendered by Collabora Online. Here is an example:</p>
+<p><img alt="Collabora Online preview in Seafile" src="../../images/libreoffice-online.png" /></p>
+<h2 id="trouble-shooting">Trouble shooting<a class="headerlink" href="#trouble-shooting" title="Permanent link">&para;</a></h2>
+<p>Understanding how the integration work will help you debug the problem. When a user visits a file page:</p>
+<ol>
+<li>(seahub-&gt;browser) Seahub will generate a page containing an iframe and send it to the browser</li>
+<li>(browser-&gt;CollaboraOnline) With the iframe, the browser will try to load the file preview page from the CollaboraOnline</li>
+<li>(CollaboraOnline-&gt;seahub) CollaboraOnline receives the request and sends a request to Seahub to get the file content</li>
+<li>(CollaboraOnline-&gt;browser) CollaboraOnline sends the file preview page to the browser.</li>
+</ol>
+<h2 id="faq">FAQ<a class="headerlink" href="#faq" title="Permanent link">&para;</a></h2>
+<h3 id="about-logs">About logs<a class="headerlink" href="#about-logs" title="Permanent link">&para;</a></h3>
+<p>CollaboraOnline container will output the logs in the stdout, you can use following command to access it</p>
+<div class="highlight"><pre><span></span><code>docker<span class="w"> </span>logs<span class="w"> </span>seafile-collabora
 </code></pre></div>
-<p>Apply the Compose changes with <code>docker compose up -d seafile</code>.</p>
-<h2 id="test-and-enable-scanning">Test and enable scanning<a class="headerlink" href="#test-and-enable-scanning" title="Permanent link">&para;</a></h2>
-<p>Test the setup from the Compose directory. Replace <code>/path/to/test-file</code> with the path to a test file inside the Seafile container.</p>
-<div class="highlight"><pre><span></span><code>docker<span class="w"> </span>compose<span class="w"> </span><span class="nb">exec</span><span class="w"> </span>seafile<span class="w"> </span>/usr/bin/python3<span class="w"> </span>/opt/av/scan.py<span class="w"> </span>/path/to/test-file
-<span class="nb">echo</span><span class="w"> </span><span class="nv">$?</span>
+<p>If you would like to use file to save log (i.e., a <code>.log</code> file), you can modify <code>.env</code> with following statment, and remove the notes in the <code>collabora.yml</code></p>
+<div class="highlight"><pre><span></span><code><span class="c1"># .env</span>
+<span class="nv">COLLABORA_ENABLE_FILE_LOGGING</span><span class="o">=</span>True
+<span class="nv">COLLABORA_PATH</span><span class="o">=</span>/opt/collabora<span class="w"> </span><span class="c1"># path of the collabora logs</span>
 </code></pre></div>
-<p>Expect <code>0</code> for a known-clean file, <code>1</code> for a detected EICAR test file, and <code>2</code> for a skipped or failed scan. Repeat the checks after Defender updates or policy changes.</p>
-<p>Once the checks pass, update the <code>[virus_scan]</code> section in <code>seafile.conf</code>. The service scans one file at a time and accepts files up to 20 MiB by default.</p>
-<div class="highlight"><pre><span></span><code><span class="k">[virus_scan]</span>
-<span class="na">scan_command</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">/usr/bin/python3 /opt/av/scan.py</span>
-<span class="na">virus_code</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">1</span>
-<span class="na">nonvirus_code</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">0</span>
-<span class="na">scan_size_limit</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">20</span>
-<span class="na">threads</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">1</span>
+<div class="highlight"><pre><span></span><code><span class="c1"># collabora.yml</span>
+<span class="c1"># remove the following notes</span>
+<span class="nn">...</span>
+<span class="nt">services</span><span class="p">:</span>
+<span class="w">    </span><span class="nt">collabora</span><span class="p">:</span>
+<span class="w">        </span><span class="l l-Scalar l-Scalar-Plain">...</span>
+<span class="w">        </span><span class="l l-Scalar l-Scalar-Plain">volumes</span><span class="p p-Indicator">:</span>
+<span class="w">            </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="s">"${COLLABORA_PATH:-/opt/collabora}/logs:/opt/cool/logs/"</span><span class="w"> </span><span class="c1"># chmod 777 needed</span>
+<span class="w">        </span><span class="l l-Scalar l-Scalar-Plain">...</span>
+<span class="nn">...</span>
 </code></pre></div>
-<p>Restart Seafile with <code>docker compose restart seafile</code>, then <a href="../virus_scan/#virus-scan">trigger a scan</a> from inside the container and check <code>virus_scan.log</code>.</p>
+<p>Create the logs directory, and restart Seafile server</p>
+<div class="highlight"><pre><span></span><code>mkdir<span class="w"> </span>-p<span class="w"> </span>/opt/collabora
+chmod<span class="w"> </span><span class="m">777</span><span class="w"> </span>/opt/collabora
+docker<span class="w"> </span>compose<span class="w"> </span>down
+docker<span class="w"> </span>compose<span class="w"> </span>up<span class="w"> </span>-d
+</code></pre></div>
+<h3 id="collabora-online-server-on-a-standalone-node">Collabora Online server on a standalone node<a class="headerlink" href="#collabora-online-server-on-a-standalone-node" title="Permanent link">&para;</a></h3>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>To deploy Collabora Online on a standalone node, follow the <a href="https://sdk.collaboraonline.com/docs/installation/CODE_Docker_image.html#code-docker-image">official Collabora documentation</a> instead of using the <code>collabora.yml</code> provided by Seafile.</p>
+<p>The CollaboraOnline must be configured to use HTTPS on the standard port (443), and requests should be reverse-proxied to Collabora’s port 9980.</p>
+</div>
+<p>After a successful deployment, you only need to specify the values of the following fields in <code>seahub_settings.py</code> and then restart the service.
+<div class="highlight"><pre><span></span><code><span class="n">OFFICE_SERVER_TYPE</span> <span class="o">=</span> <span class="s1">'CollaboraOffice'</span>
+<span class="n">ENABLE_OFFICE_WEB_APP</span> <span class="o">=</span> <span class="kc">True</span>
+<span class="n">OFFICE_WEB_APP_BASE_URL</span> <span class="o">=</span> <span class="s1">'https://&lt;Your CollaboraOnline host url&gt;/hosting/discovery'</span>
+<span class="n">WOPI_ACCESS_TOKEN_EXPIRATION</span> <span class="o">=</span> <span class="mi">30</span> <span class="o">*</span> <span class="mi">60</span>
+<span class="n">ENABLE_OFFICE_WEB_APP_EDIT</span> <span class="o">=</span> <span class="kc">True</span>
+</code></pre></div></p>
 
 
 
@@ -6148,7 +6260,7 @@ python3<span class="w"> </span>defender_scand.py<span class="w"> </span>--bind<s
       <nav class="md-footer__inner md-grid" aria-label="Footer" >
         
           
-          <a href="../virus_scan_with_kav4fs/" class="md-footer__link md-footer__link--prev" aria-label="Previous: Virus scan with Kav4fs">
+          <a href="../fuse/" class="md-footer__link md-footer__link--prev" aria-label="Previous: FUSE extension">
             <div class="md-footer__button md-icon">
               
               <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
@@ -6158,20 +6270,20 @@ python3<span class="w"> </span>defender_scand.py<span class="w"> </span>--bind<s
                 Previous
               </span>
               <div class="md-ellipsis">
-                Virus scan with Kav4fs
+                FUSE extension
               </div>
             </div>
           </a>
         
         
           
-          <a href="../../config/ldap_in_ce/" class="md-footer__link md-footer__link--next" aria-label="Next: LDAP Integration">
+          <a href="../only_office/" class="md-footer__link md-footer__link--next" aria-label="Next: OnlyOffice Integration">
             <div class="md-footer__title">
               <span class="md-footer__direction">
                 Next
               </span>
               <div class="md-ellipsis">
-                LDAP Integration
+                OnlyOffice Integration
               </div>
             </div>
             <div class="md-footer__button md-icon">
