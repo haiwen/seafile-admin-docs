@@ -1,24 +1,24 @@
-# Integrate Seafile with Collabora Online (LibreOffice Online)
+# Integrate Seafile with Collabora Online
 
-## Setup CollaboraOnline
+## Set up Collabora Online
 
 !!! tip "Deployment Tips"
 
-    The steps from this guide only cover installing collabora as another container on the same docker host that your seafile docker container is on. **Please make sure your host have sufficient cores and RAM**. 
-    
-    If you want to install on another host please refer the collabora documentation for [instructions](https://sdk.collaboraonline.com/docs/installation/CODE_Docker_image.html#code-docker-image). Then you should follow [here](#Libreoffice-server-on-a-separate-host) to configure `seahub_settings.py` to enable online office.
+    This guide installs Collabora Online as a separate container on the same Docker host as Seafile. **Make sure the host has sufficient CPU cores and RAM.**
+
+    To install on another host, see [Collabora Online server on a standalone node](#collabora-online-server-on-a-standalone-node).
 
 !!! note
-    To integrate *LibreOffice* with Seafile, you have to enable **HTTPS** in your Seafile server:
+    To integrate *Collabora Online* with Seafile, you have to enable **HTTPS** in your Seafile server:
 
     === "Deploy in Docker"
-        
+
         Modify `.env` file:
 
         ```sh
         SEAFILE_SERVER_PROTOCOL=https
         ```
-    
+
     === "Deploy from binary packages"
 
         Please follow the links to enable https by [Nginx](../setup_binary/https_with_nginx.md)
@@ -34,13 +34,13 @@ Insert `collabora.yml` to field `COMPOSE_FILE` lists (i.e., `COMPOSE_FILE='...,c
 
 ```sh
 
-COLLABORA_IMAGE=collabora/code:24.04.5.1.1 # image of LibreOffice
+COLLABORA_IMAGE=collabora/code:24.04.5.1.1 # Collabora Online image
 COLLABORA_PORT=6232 # expose port
-COLLABORA_USERNAME=<your LibreOffice admin username>
-COLLABORA_PASSWORD=<your LibreOffice admin password>
+COLLABORA_USERNAME=<your Collabora Online admin username>
+COLLABORA_PASSWORD=<your Collabora Online admin password>
 COLLABORA_ENABLE_ADMIN_CONSOLE=true # enable admin console or not
 COLLABORA_REMOTE_FONT= # remote font url
-COLLABORA_ENABLE_FILE_LOGGING=false # use file logs or not, see FQA
+COLLABORA_ENABLE_FILE_LOGGING=false # use file logs or not, see FAQ
 ```
 
 ## Config Seafile
@@ -55,28 +55,26 @@ OFFICE_WEB_APP_BASE_URL = 'http://collabora:9980/hosting/discovery'
 
 # Expiration of WOPI access token
 # WOPI access token is a string used by Seafile to determine the file's
-# identity and permissions when use LibreOffice Online view it online
+# identity and permissions when viewing it with Collabora Online.
 # And for security reason, this token should expire after a set time period
 WOPI_ACCESS_TOKEN_EXPIRATION = 30 * 60   # seconds
 
-# List of file formats that you want to view through LibreOffice Online
-# You can change this value according to your preferences
-# And of course you should make sure your LibreOffice Online supports to preview
-# the files with the specified extensions
+# List of file formats to preview with Collabora Online.
+# Only include extensions that your Collabora Online server supports.
 OFFICE_WEB_APP_FILE_EXTENSION = ('odp', 'ods', 'odt', 'xls', 'xlsb', 'xlsm', 'xlsx','ppsx', 'ppt', 'pptm', 'pptx', 'doc', 'docm', 'docx')
 
-# Enable edit files through LibreOffice Online
+# Enable editing files with Collabora Online
 ENABLE_OFFICE_WEB_APP_EDIT = True
 
-# types of files should be editable through LibreOffice Online
+# List of file formats to edit with Collabora Online
 OFFICE_WEB_APP_EDIT_FILE_EXTENSION = ('odp', 'ods', 'odt', 'xls', 'xlsb', 'xlsm', 'xlsx','ppsx', 'ppt', 'pptm', 'pptx', 'doc', 'docm', 'docx')
 ```
 
 Then restart Seafile.
 
-Click an office file in Seafile web interface, you will see the online preview rendered by CollaboraOnline. Here is an example:
+Open an office file in the Seafile web interface to see the preview rendered by Collabora Online. Here is an example:
 
-![LibreOffice-online](../images/libreoffice-online.png)
+![Collabora Online preview in Seafile](../images/libreoffice-online.png)
 
 ## Trouble shooting
 
@@ -127,11 +125,11 @@ docker compose down
 docker compose up -d
 ```
 
-### CollaboraOnline server on a standalone node
+### Collabora Online server on a standalone node
 
 !!! note
-    To deploy the CollaboraOnline on a standalone node, you need to refer to the [official Collabora documentation](https://sdk.collaboraonline.com/docs/installation/CODE_Docker_image.html#code-docker-image) instead of using the `collabora.yml` provided by Seafile. 
-    
+    To deploy Collabora Online on a standalone node, follow the [official Collabora documentation](https://sdk.collaboraonline.com/docs/installation/CODE_Docker_image.html#code-docker-image) instead of using the `collabora.yml` provided by Seafile.
+
     The CollaboraOnline must be configured to use HTTPS on the standard port (443), and requests should be reverse-proxied to Collabora’s port 9980.
 
 After a successful deployment, you only need to specify the values of the following fields in `seahub_settings.py` and then restart the service.
@@ -139,6 +137,6 @@ After a successful deployment, you only need to specify the values of the follow
 OFFICE_SERVER_TYPE = 'CollaboraOffice'
 ENABLE_OFFICE_WEB_APP = True
 OFFICE_WEB_APP_BASE_URL = 'https://<Your CollaboraOnline host url>/hosting/discovery'
-WOPI_ACCESS_TOKEN_EXPIRATION = 30 * 60   
+WOPI_ACCESS_TOKEN_EXPIRATION = 30 * 60
 ENABLE_OFFICE_WEB_APP_EDIT = True
 ```
