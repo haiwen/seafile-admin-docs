@@ -153,6 +153,7 @@ nav:
       - Outline: extension/virus_scan.md
       - Virus scan with ClamAV: extension/virus_scan_with_clamav.md
       - Virus scan with Kav4fs: extension/virus_scan_with_kav4fs.md
+      - Virus scan with Microsoft Defender: extension/virus_scan_with_microsoft_defender.md
   - Configuration:
     - Authentication & Users:
       - LDAP/AD Integration:
