@@ -3,7 +3,7 @@ name: Deploy CI - 14.0
 on:
   push:
     branches:
-      - "master"
+      - "14.0"
 
 jobs:
   deploy:
