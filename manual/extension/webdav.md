@@ -10,7 +10,7 @@ Enable the WebDAV extension in the `.env` file.
 ENABLE_SEAFDAV = true
 
 # SeafDAV uses Gunicorn as web server.
-# This option maps to Gunicorn's 'workers' setting. https://docs.gunicorn.org/en/stable/settings.html?#workers
+# This option maps to Gunicorn's 'workers' setting. https://gunicorn.org/reference/settings/?#workers
 # By default it's set to 5 processes.
 SEAFDAV_WORKERS = 5
 ```
@@ -26,7 +26,7 @@ debug = true
 
 share_name = /seafdav
 
-# This option maps to Gunicorn's 'timeout' setting. https://docs.gunicorn.org/en/stable/settings.html?#timeout
+# This option maps to Gunicorn's 'timeout' setting. https://gunicorn.org/reference/settings/?#timeout
 # By default it's set to 1200 seconds, to support large file uploads.
 timeout = 1200
 ```
