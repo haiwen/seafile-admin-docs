@@ -1,5 +1,43 @@
 # SeaDrive Client Changelog
 
+### 3.0.26 (2026/09/22)
+
+* \[win] Set read-only local permissions for files in read-only folders
+* \[mac] Fix a bug when renaming a file in a kept-offline folder
+* \[win] Don't display username and server name in virtual drive entry point when there is only one account
+* Fix handling of URLs ending with multiple slashes
+* Properly handles libraries with names only differ in cases
+
+### 3.0.24 (2026/08/04)
+
+* Upgrade to Qt 6.8, OpenSSL 3.5.4 and Libcurl 8.20.0
+* \[linux] Fix compatibility with .git directories
+* \[linux] Correctly return st_blocks field for stat() syscall
+* \[win] Add search dialog in tray icon menu
+* Support use proxy to connect notification server
+* Use user-preferred language for category folders
+* Improve table format for file sync errors
+
+### 3.0.23 (2026/06/05)
+
+* \[mac] Only support macOS 13 or newer
+* \[mac] Support "Always keep downloaded" for file and folders
+* \[mac] Display special icons for read-only files and folders
+* Only display network errors once for each server
+* \[linux] Fix mtime issue for new folders
+
+### 3.0.22 (2026/05/15)
+
+* \[win] Fix filename encoding handling when open file from web browser
+* Record network errors when server is offline, instead of server error. Such errors can now auto-recover when server is online.
+* \[win] Avoid misleading index error when writing to a large file
+* \[mac] Support moving downloaded files to system trash
+* \[win] Improve download speed for 10Gb networks
+* \[linux] Disallow updating file attributes in read-only folder
+* \[win] Avoid unintended file deletions when syncing fast "remove then create" operation sequence from the server
+* \[mac] Don't display files in the root folder if root folder is set to invisible
+* \[win/mac] Don't upload new folders when they're created in read-only folders
+
 ### 3.0.21 (2026/03/26)
 
 * Fix crash when handling file locking

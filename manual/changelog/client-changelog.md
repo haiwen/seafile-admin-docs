@@ -2,6 +2,29 @@
 
 ## 9.0
 
+### 9.0.21 (2026/08/14)
+
+* \[linux] Report errors when fail to monitor file change events
+* Fix download performance bug for encrypted libraries
+* Support proxy when connecting to notification server
+* \[win] Improve UI readability with dark mode
+* Improve UI for file sync errors dialog
+* Disallow checkout file with invalid names on macOS and Linux, to avoid security issues (like checking out filenames with ".."). This issue only affects users when the server is compromised. Thanks to meifukun (mfk25@mails.tsinghua.edu.cn).
+
+### 9.0.20 (Windows only) (2026/07/01)
+
+* \[win] Use OpenSSL with Qt
+
+### 9.0.19 (2026/06/25)
+
+* Update Qt to 6.8
+* Update libcurl to 3.5.4 and OpenSSL to 8.20.0
+* Avoid SQL injection in local database
+* \[linux] Improve cli and mounting options
+* Fix bug in updating server URL
+* Add tip for impossible to recover password when creating encrypted libraries
+* Fix bug for syncing deleted folder permissions
+
 ### 9.0.18 (2026/04/10)
 
 * Resume file download from the last offset when it's interrupted
