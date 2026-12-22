@@ -23,7 +23,7 @@
       
       
       <link rel="icon" href="../../media/favicon.ico">
-      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.2">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.3">
     
     
       
@@ -55,7 +55,7 @@
     
       <link rel="stylesheet" href="../../stylesheets/extra.css">
     
-    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce((e,_)=>(e<<5)-e+_.charCodeAt(0),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
     
       
 
@@ -2835,7 +2835,7 @@
   
   
     <li class="md-nav__item">
-      <a href="../collabora_online/" class="md-nav__link">
+      <a href="../libreoffice_online/" class="md-nav__link">
         
   
   
@@ -6219,7 +6219,7 @@
 <span class="nv">ENABLE_SEAFDAV</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nb">true</span>
 
 <span class="c1"># SeafDAV uses Gunicorn as web server.</span>
-<span class="c1"># This option maps to Gunicorn's 'workers' setting. https://gunicorn.org/reference/settings/?#workers</span>
+<span class="c1"># This option maps to Gunicorn's 'workers' setting. https://docs.gunicorn.org/en/stable/settings.html?#workers</span>
 <span class="c1"># By default it's set to 5 processes.</span>
 <span class="nv">SEAFDAV_WORKERS</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="m">5</span>
 </code></pre></div>
@@ -6231,7 +6231,7 @@ debug = true
 
 share_name = /seafdav
 
-# This option maps to Gunicorn's 'timeout' setting. https://gunicorn.org/reference/settings/?#timeout
+# This option maps to Gunicorn's 'timeout' setting. https://docs.gunicorn.org/en/stable/settings.html?#timeout
 # By default it's set to 1200 seconds, to support large file uploads.
 timeout = 1200
 </code></pre></div>
