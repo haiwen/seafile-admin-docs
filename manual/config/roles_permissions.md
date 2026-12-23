@@ -33,17 +33,9 @@ The **Default** column shows the built-in values before any overrides in `seahub
 | `monthly_download_traffic_limit_per_user` | Set the monthly download allowance per member-quota unit for an organization with the role. | Both: `''` | A download allowance set directly for the organization takes precedence. See [Monthly traffic limits](#monthly-traffic-limits). |
 | `monthly_upload_traffic_limit` | Set the monthly upload allowance for a user outside an organization. | Both: `''` | See [Monthly traffic limits](#monthly-traffic-limits). |
 | `monthly_upload_traffic_limit_per_user` | Set the monthly upload allowance per member-quota unit for an organization with the role. | Both: `''` | See [Monthly traffic limits](#monthly-traffic-limits). |
-| `can_choose_office_suite` | Choose which configured online Office suite an eligible library uses. | `default`: `True`; `guest`: `False` | Pro only. Applies to the library's suite selector when multiple-office-suite support is enabled. See [Office suite selection](#office-suite-selection). |
+| `can_choose_office_suite` | Choose which online Office suite a library uses. | `default`: `True`; `guest`: `False` | Pro only, when multiple suites are enabled. Setting this to `False` hides the selector without changing how files open. See [Configure multiple Office suites](https://plus.seafile.com/wiki/publish/seafile-wiki/FGbr/). |
 | `monthly_ai_credit_per_user` | Set the monthly Seafile AI credit allowance. | `default`: `-1`; `guest`: Not set | `-1` means unlimited. For an organization, the shared allowance is the role value multiplied by its member quota. See [AI usage statistics](../extension/seafile-ai.md#enable-ai-usage-statistics). |
 | `can_use_sso_in_multi_tenancy` | Allow an organization with the role to use its own ADFS/SAML single sign-on. | `default`: `True`; `guest`: `False` | Uses the organization's role and requires `ENABLE_MULTI_ADFS = True`. See [Multi-tenancy](multi_tenancy.md). |
-
-### Office suite selection
-
-When Seafile Pro is configured with multiple online Office suites (for example, OnlyOffice and Collabora Online) and `ENABLE_MULTIPLE_OFFICE_SUITE = True`, this permission controls whether users can change the library's suite under **Advanced > Office Suite**. Department libraries do not have a per-library suite selector. A deployment with a single editor and multiple-suite support disabled does not use this permission.
-
-Setting `can_choose_office_suite` to `False` hides the selector without disabling online viewing or editing. When a user clicks a supported Office document, it still opens in the suite selected for the library. If none was selected, Seafile uses the default for the library owner's role, if configured, or the server-wide default suite. The file's access permissions and the editor's configuration determine whether the user can edit it or only view it. If no online preview is available for that Office format, the user sees the usual file preview page with an unsupported-preview message and can download the file if permitted.
-
-The setting chooses a suite for the library, rather than granting access to specific file types. Supported Office documents are routed according to the configured file types (`OFFICE_SUITE_ENABLED_FILE_TYPES` in multiple-suite mode). Clicking a PDF opens Seafile's built-in PDF viewer regardless of this permission. The viewer offers an **Edit** action when OnlyOffice is the applicable suite, PDF editing is configured, and the file's permissions and lock state allow editing.
 
 ### Applying transfer speed limits
 
