@@ -10,7 +10,7 @@
         <meta name="author" content="seafile">
       
       
-        <link rel="canonical" href="https://haiwen.github.io/seafile-admin-docs/14.0/extension/libreoffice_online/">
+        <link rel="canonical" href="https://haiwen.github.io/seafile-admin-docs/14.0/extension/collabora_online/">
       
       
         <link rel="prev" href="../fuse/">
@@ -80,7 +80,7 @@
     <div data-md-component="skip">
       
         
-        <a href="#integrate-seafile-with-collabora-online-libreoffice-online" class="md-skip">
+        <a href="#integrate-seafile-with-collabora-online" class="md-skip">
           Skip to content
         </a>
       
@@ -2743,10 +2743,10 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
-  <a href="#setup-collaboraonline" class="md-nav__link">
+  <a href="#set-up-collabora-online" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Setup CollaboraOnline
+        Set up Collabora Online
       
     </span>
   </a>
@@ -2799,10 +2799,10 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#collaboraonline-server-on-a-standalone-node" class="md-nav__link">
+  <a href="#collabora-online-server-on-a-standalone-node" class="md-nav__link">
     <span class="md-ellipsis">
       
-        CollaboraOnline server on a standalone node
+        Collabora Online server on a standalone node
       
     </span>
   </a>
@@ -6054,10 +6054,10 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
-  <a href="#setup-collaboraonline" class="md-nav__link">
+  <a href="#set-up-collabora-online" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Setup CollaboraOnline
+        Set up Collabora Online
       
     </span>
   </a>
@@ -6110,10 +6110,10 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#collaboraonline-server-on-a-standalone-node" class="md-nav__link">
+  <a href="#collabora-online-server-on-a-standalone-node" class="md-nav__link">
     <span class="md-ellipsis">
       
-        CollaboraOnline server on a standalone node
+        Collabora Online server on a standalone node
       
     </span>
   </a>
@@ -6145,16 +6145,16 @@
   
 
 
-<h1 id="integrate-seafile-with-collabora-online-libreoffice-online">Integrate Seafile with Collabora Online (LibreOffice Online)<a class="headerlink" href="#integrate-seafile-with-collabora-online-libreoffice-online" title="Permanent link">&para;</a></h1>
-<h2 id="setup-collaboraonline">Setup CollaboraOnline<a class="headerlink" href="#setup-collaboraonline" title="Permanent link">&para;</a></h2>
+<h1 id="integrate-seafile-with-collabora-online">Integrate Seafile with Collabora Online<a class="headerlink" href="#integrate-seafile-with-collabora-online" title="Permanent link">&para;</a></h1>
+<h2 id="set-up-collabora-online">Set up Collabora Online<a class="headerlink" href="#set-up-collabora-online" title="Permanent link">&para;</a></h2>
 <div class="admonition tip">
 <p class="admonition-title">Deployment Tips</p>
-<p>The steps from this guide only cover installing collabora as another container on the same docker host that your seafile docker container is on. <strong>Please make sure your host have sufficient cores and RAM</strong>. </p>
-<p>If you want to install on another host please refer the collabora documentation for <a href="https://sdk.collaboraonline.com/docs/installation/CODE_Docker_image.html#code-docker-image">instructions</a>. Then you should follow <a href="#Libreoffice-server-on-a-separate-host">here</a> to configure <code>seahub_settings.py</code> to enable online office.</p>
+<p>This guide installs Collabora Online as a separate container on the same Docker host as Seafile. <strong>Make sure the host has sufficient CPU cores and RAM.</strong></p>
+<p>To install on another host, see <a href="#collabora-online-server-on-a-standalone-node">Collabora Online server on a standalone node</a>.</p>
 </div>
 <div class="admonition note">
 <p class="admonition-title">Note</p>
-<p>To integrate <em>LibreOffice</em> with Seafile, you have to enable <strong>HTTPS</strong> in your Seafile server:</p>
+<p>To integrate <em>Collabora Online</em> with Seafile, you have to enable <strong>HTTPS</strong> in your Seafile server:</p>
 <div class="tabbed-set tabbed-alternate" data-tabs="1:2"><input checked="checked" id="__tabbed_1_1" name="__tabbed_1" type="radio" /><input id="__tabbed_1_2" name="__tabbed_1" type="radio" /><div class="tabbed-labels"><label for="__tabbed_1_1">Deploy in Docker</label><label for="__tabbed_1_2">Deploy from binary packages</label></div>
 <div class="tabbed-content">
 <div class="tabbed-block">
@@ -6172,13 +6172,13 @@
 <div class="highlight"><pre><span></span><code>wget<span class="w"> </span>https://manual.seafile.com/14.0/repo/docker/collabora.yml
 </code></pre></div>
 <p>Insert <code>collabora.yml</code> to field <code>COMPOSE_FILE</code> lists (i.e., <code>COMPOSE_FILE='...,collabora.yml'</code>) and add the relative options in <code>.env</code></p>
-<div class="highlight"><pre><span></span><code><span class="nv">COLLABORA_IMAGE</span><span class="o">=</span>collabora/code:24.04.5.1.1<span class="w"> </span><span class="c1"># image of LibreOffice</span>
+<div class="highlight"><pre><span></span><code><span class="nv">COLLABORA_IMAGE</span><span class="o">=</span>collabora/code:24.04.5.1.1<span class="w"> </span><span class="c1"># Collabora Online image</span>
 <span class="nv">COLLABORA_PORT</span><span class="o">=</span><span class="m">6232</span><span class="w"> </span><span class="c1"># expose port</span>
-<span class="nv">COLLABORA_USERNAME</span><span class="o">=</span>&lt;your<span class="w"> </span>LibreOffice<span class="w"> </span>admin<span class="w"> </span>username&gt;
-<span class="nv">COLLABORA_PASSWORD</span><span class="o">=</span>&lt;your<span class="w"> </span>LibreOffice<span class="w"> </span>admin<span class="w"> </span>password&gt;
+<span class="nv">COLLABORA_USERNAME</span><span class="o">=</span>&lt;your<span class="w"> </span>Collabora<span class="w"> </span>Online<span class="w"> </span>admin<span class="w"> </span>username&gt;
+<span class="nv">COLLABORA_PASSWORD</span><span class="o">=</span>&lt;your<span class="w"> </span>Collabora<span class="w"> </span>Online<span class="w"> </span>admin<span class="w"> </span>password&gt;
 <span class="nv">COLLABORA_ENABLE_ADMIN_CONSOLE</span><span class="o">=</span><span class="nb">true</span><span class="w"> </span><span class="c1"># enable admin console or not</span>
 <span class="nv">COLLABORA_REMOTE_FONT</span><span class="o">=</span><span class="w"> </span><span class="c1"># remote font url</span>
-<span class="nv">COLLABORA_ENABLE_FILE_LOGGING</span><span class="o">=</span><span class="nb">false</span><span class="w"> </span><span class="c1"># use file logs or not, see FQA</span>
+<span class="nv">COLLABORA_ENABLE_FILE_LOGGING</span><span class="o">=</span><span class="nb">false</span><span class="w"> </span><span class="c1"># use file logs or not, see FAQ</span>
 </code></pre></div>
 <h2 id="config-seafile">Config Seafile<a class="headerlink" href="#config-seafile" title="Permanent link">&para;</a></h2>
 <p>Add following config option to seahub_settings.py:</p>
@@ -6188,25 +6188,23 @@
 
 <span class="c1"># Expiration of WOPI access token</span>
 <span class="c1"># WOPI access token is a string used by Seafile to determine the file's</span>
-<span class="c1"># identity and permissions when use LibreOffice Online view it online</span>
+<span class="c1"># identity and permissions when viewing it with Collabora Online.</span>
 <span class="c1"># And for security reason, this token should expire after a set time period</span>
 <span class="n">WOPI_ACCESS_TOKEN_EXPIRATION</span> <span class="o">=</span> <span class="mi">30</span> <span class="o">*</span> <span class="mi">60</span>   <span class="c1"># seconds</span>
 
-<span class="c1"># List of file formats that you want to view through LibreOffice Online</span>
-<span class="c1"># You can change this value according to your preferences</span>
-<span class="c1"># And of course you should make sure your LibreOffice Online supports to preview</span>
-<span class="c1"># the files with the specified extensions</span>
+<span class="c1"># List of file formats to preview with Collabora Online.</span>
+<span class="c1"># Only include extensions that your Collabora Online server supports.</span>
 <span class="n">OFFICE_WEB_APP_FILE_EXTENSION</span> <span class="o">=</span> <span class="p">(</span><span class="s1">'odp'</span><span class="p">,</span> <span class="s1">'ods'</span><span class="p">,</span> <span class="s1">'odt'</span><span class="p">,</span> <span class="s1">'xls'</span><span class="p">,</span> <span class="s1">'xlsb'</span><span class="p">,</span> <span class="s1">'xlsm'</span><span class="p">,</span> <span class="s1">'xlsx'</span><span class="p">,</span><span class="s1">'ppsx'</span><span class="p">,</span> <span class="s1">'ppt'</span><span class="p">,</span> <span class="s1">'pptm'</span><span class="p">,</span> <span class="s1">'pptx'</span><span class="p">,</span> <span class="s1">'doc'</span><span class="p">,</span> <span class="s1">'docm'</span><span class="p">,</span> <span class="s1">'docx'</span><span class="p">)</span>
 
-<span class="c1"># Enable edit files through LibreOffice Online</span>
+<span class="c1"># Enable editing files with Collabora Online</span>
 <span class="n">ENABLE_OFFICE_WEB_APP_EDIT</span> <span class="o">=</span> <span class="kc">True</span>
 
-<span class="c1"># types of files should be editable through LibreOffice Online</span>
+<span class="c1"># List of file formats to edit with Collabora Online</span>
 <span class="n">OFFICE_WEB_APP_EDIT_FILE_EXTENSION</span> <span class="o">=</span> <span class="p">(</span><span class="s1">'odp'</span><span class="p">,</span> <span class="s1">'ods'</span><span class="p">,</span> <span class="s1">'odt'</span><span class="p">,</span> <span class="s1">'xls'</span><span class="p">,</span> <span class="s1">'xlsb'</span><span class="p">,</span> <span class="s1">'xlsm'</span><span class="p">,</span> <span class="s1">'xlsx'</span><span class="p">,</span><span class="s1">'ppsx'</span><span class="p">,</span> <span class="s1">'ppt'</span><span class="p">,</span> <span class="s1">'pptm'</span><span class="p">,</span> <span class="s1">'pptx'</span><span class="p">,</span> <span class="s1">'doc'</span><span class="p">,</span> <span class="s1">'docm'</span><span class="p">,</span> <span class="s1">'docx'</span><span class="p">)</span>
 </code></pre></div>
 <p>Then restart Seafile.</p>
-<p>Click an office file in Seafile web interface, you will see the online preview rendered by CollaboraOnline. Here is an example:</p>
-<p><img alt="LibreOffice-online" src="../../images/libreoffice-online.png" /></p>
+<p>Open an office file in the Seafile web interface to see the preview rendered by Collabora Online. Here is an example:</p>
+<p><img alt="Collabora Online preview in Seafile" src="../../images/libreoffice-online.png" /></p>
 <h2 id="trouble-shooting">Trouble shooting<a class="headerlink" href="#trouble-shooting" title="Permanent link">&para;</a></h2>
 <p>Understanding how the integration work will help you debug the problem. When a user visits a file page:</p>
 <ol>
@@ -6242,17 +6240,17 @@ chmod<span class="w"> </span><span class="m">777</span><span class="w"> </span>/
 docker<span class="w"> </span>compose<span class="w"> </span>down
 docker<span class="w"> </span>compose<span class="w"> </span>up<span class="w"> </span>-d
 </code></pre></div>
-<h3 id="collaboraonline-server-on-a-standalone-node">CollaboraOnline server on a standalone node<a class="headerlink" href="#collaboraonline-server-on-a-standalone-node" title="Permanent link">&para;</a></h3>
+<h3 id="collabora-online-server-on-a-standalone-node">Collabora Online server on a standalone node<a class="headerlink" href="#collabora-online-server-on-a-standalone-node" title="Permanent link">&para;</a></h3>
 <div class="admonition note">
 <p class="admonition-title">Note</p>
-<p>To deploy the CollaboraOnline on a standalone node, you need to refer to the <a href="https://sdk.collaboraonline.com/docs/installation/CODE_Docker_image.html#code-docker-image">official Collabora documentation</a> instead of using the <code>collabora.yml</code> provided by Seafile. </p>
+<p>To deploy Collabora Online on a standalone node, follow the <a href="https://sdk.collaboraonline.com/docs/installation/CODE_Docker_image.html#code-docker-image">official Collabora documentation</a> instead of using the <code>collabora.yml</code> provided by Seafile.</p>
 <p>The CollaboraOnline must be configured to use HTTPS on the standard port (443), and requests should be reverse-proxied to Collabora’s port 9980.</p>
 </div>
 <p>After a successful deployment, you only need to specify the values of the following fields in <code>seahub_settings.py</code> and then restart the service.
 <div class="highlight"><pre><span></span><code><span class="n">OFFICE_SERVER_TYPE</span> <span class="o">=</span> <span class="s1">'CollaboraOffice'</span>
 <span class="n">ENABLE_OFFICE_WEB_APP</span> <span class="o">=</span> <span class="kc">True</span>
 <span class="n">OFFICE_WEB_APP_BASE_URL</span> <span class="o">=</span> <span class="s1">'https://&lt;Your CollaboraOnline host url&gt;/hosting/discovery'</span>
-<span class="n">WOPI_ACCESS_TOKEN_EXPIRATION</span> <span class="o">=</span> <span class="mi">30</span> <span class="o">*</span> <span class="mi">60</span>   
+<span class="n">WOPI_ACCESS_TOKEN_EXPIRATION</span> <span class="o">=</span> <span class="mi">30</span> <span class="o">*</span> <span class="mi">60</span>
 <span class="n">ENABLE_OFFICE_WEB_APP_EDIT</span> <span class="o">=</span> <span class="kc">True</span>
 </code></pre></div></p>
 

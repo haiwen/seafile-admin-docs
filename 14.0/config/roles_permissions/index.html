@@ -2669,7 +2669,7 @@
   
   
     <li class="md-nav__item">
-      <a href="../../extension/libreoffice_online/" class="md-nav__link">
+      <a href="../../extension/collabora_online/" class="md-nav__link">
         
   
   
@@ -3664,15 +3664,54 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
-  <a href="#edit-build-in-roles" class="md-nav__link">
+  <a href="#user-role-permissions" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Edit build-in roles
+        User role permissions
       
     </span>
   </a>
   
-    <nav class="md-nav" aria-label="Edit build-in roles">
+    <nav class="md-nav" aria-label="User role permissions">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#applying-transfer-speed-limits" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Applying transfer speed limits
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#monthly-traffic-limits" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Monthly traffic limits
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#edit-built-in-roles" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Edit built-in roles
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Edit built-in roles">
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
@@ -6019,15 +6058,54 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
-  <a href="#edit-build-in-roles" class="md-nav__link">
+  <a href="#user-role-permissions" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Edit build-in roles
+        User role permissions
       
     </span>
   </a>
   
-    <nav class="md-nav" aria-label="Edit build-in roles">
+    <nav class="md-nav" aria-label="User role permissions">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#applying-transfer-speed-limits" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Applying transfer speed limits
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#monthly-traffic-limits" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Monthly traffic limits
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#edit-built-in-roles" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Edit built-in roles
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Edit built-in roles">
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
@@ -6078,179 +6156,217 @@
 
 
 <h1 id="roles-and-permissions-support">Roles and Permissions Support<a class="headerlink" href="#roles-and-permissions-support" title="Permanent link">&para;</a></h1>
-<p>You can add/edit roles and permission for users. A role is just a group of users with some pre-defined permissions, you can toggle user roles in user list page at admin panel. For most permissions, the meaning can be easily obtained from the variable name. The following is a further detailed introduction to some variables.</p>
-<ul>
-<li>
-<p><code>role_quota</code> is used to set quota for a certain role of users. For example, we can set the quota of employee to 100G by adding <code>'role_quota': '100g'</code>, and leave other role of users to the default quota.</p>
-<div class="admonition tip">
-<p class="admonition-title">After set <code>role_quote</code>, it will take affect once a user with such a role login into Seafile. You can also manually change <code>seafile-db.RoleQuota</code>, if you want to see the effect immediately.</p>
-</div>
-</li>
-<li>
-<p><code>can_add_public_repo</code> is to set whether a role can create a public library (shared by all login users), default is <code>False</code>. </p>
-<div class="admonition tip">
-<p class="admonition-title">Since version 11.0.9 pro, <code>can_share_repo</code> is added to limit users' ability to share a library</p>
-</div>
-<div class="admonition warning">
-<p class="admonition-title">The <code>can_add_public_repo</code> option will not take effect if you configure global <code>CLOUD_MODE = True</code></p>
-</div>
-</li>
-<li>
-<p><code>can_create_wiki</code> and <code>can_publish_wiki</code> are used to control whether a role can create a Wiki and publish a Wiki. (A published Wiki have a special URL and can be visited by anonymous users)</p>
-</li>
-<li>
-<p><code>storage_ids</code> permission is used for assigning storage backends to users with specific role. More details can be found in <a href="../../setup/setup_with_multiple_storage_backends/">multiple storage backends</a>.</p>
-</li>
-<li>
-<p><code>upload_rate_limit</code> and <code>download_rate_limit</code> are added to limit upload and download speed for users with different roles.</p>
-<div class="admonition note">
-<p class="admonition-title">Note</p>
-<p>After configured the rate limit, run the following command in the <code>seafile-server-latest</code> directory to make the configuration take effect:</p>
+<p>Seafile provides two built-in user roles: <code>default</code> and <code>guest</code>. You can change these roles or define new ones in <code>ENABLED_ROLE_PERMISSIONS</code> in <code>seahub_settings.py</code>. To assign a role, use the user list in the system admin panel. See <a href="../admin_roles_permissions/">Administrator Roles and Permissions</a> for administrator roles.</p>
+<h2 id="user-role-permissions">User role permissions<a class="headerlink" href="#user-role-permissions" title="Permanent link">&para;</a></h2>
+<p>The <strong>Default</strong> column shows the built-in values before any overrides in <code>seahub_settings.py</code>.</p>
+<table>
+<thead>
+<tr>
+<th>Permission</th>
+<th>Description</th>
+<th>Default</th>
+<th>Note</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>can_add_repo</code></td>
+<td>Create libraries.</td>
+<td><code>default</code>: <code>True</code>; <code>guest</code>: <code>False</code></td>
+<td>Creating or sharing a library as public is controlled separately.</td>
+</tr>
+<tr>
+<td><code>can_share_repo</code></td>
+<td>Share libraries and folders directly with users or groups.</td>
+<td><code>default</code>: <code>True</code>; <code>guest</code>: <code>False</code></td>
+<td>Share links and upload links have separate permissions.</td>
+</tr>
+<tr>
+<td><code>can_add_group</code></td>
+<td>Create groups.</td>
+<td><code>default</code>: <code>True</code>; <code>guest</code>: <code>False</code></td>
+<td>—</td>
+</tr>
+<tr>
+<td><code>can_view_org</code></td>
+<td>View libraries shared with all users in the organization.</td>
+<td><code>default</code>: <code>True</code>; <code>guest</code>: <code>False</code></td>
+<td>In multi-tenancy mode, organization membership determines access to this view. In cloud mode without multi-tenancy, the view is disabled.</td>
+</tr>
+<tr>
+<td><code>can_add_public_repo</code></td>
+<td>Create public libraries or share existing libraries with all signed-in users.</td>
+<td>Both: <code>False</code></td>
+<td>Outside cloud mode, system administrators can do this regardless of the role setting. In cloud mode, the role setting is ignored: the permission is enabled with multi-tenancy and disabled without it.</td>
+</tr>
+<tr>
+<td><code>can_use_global_address_book</code></td>
+<td>Search the global address book for users and groups.</td>
+<td><code>default</code>: <code>True</code>; <code>guest</code>: <code>False</code></td>
+<td>Users can still search their contacts when this is <code>False</code>. In cloud mode, global user search is limited to the organization in an organization context; elsewhere it requires <code>ENABLE_GLOBAL_ADDRESSBOOK</code>.</td>
+</tr>
+<tr>
+<td><code>can_generate_share_link</code></td>
+<td>Create links that let recipients access files or folders.</td>
+<td><code>default</code>: <code>True</code>; <code>guest</code>: <code>False</code></td>
+<td>What recipients can do depends on the link's permissions.</td>
+</tr>
+<tr>
+<td><code>can_generate_upload_link</code></td>
+<td>Create links that let recipients upload files to a folder.</td>
+<td><code>default</code>: <code>True</code>; <code>guest</code>: <code>False</code></td>
+<td>—</td>
+</tr>
+<tr>
+<td><code>can_send_share_link_mail</code></td>
+<td>Send share links by email from Seahub.</td>
+<td><code>default</code>: <code>True</code>; <code>guest</code>: <code>False</code></td>
+<td>Requires <a href="../sending_email/">email configuration</a>.</td>
+</tr>
+<tr>
+<td><code>can_invite_guest</code></td>
+<td>Invite people by email to create guest accounts.</td>
+<td>Both: <code>False</code></td>
+<td>Requires <code>ENABLE_GUEST_INVITATION = True</code>. See <a href="#more-about-guest-invitation-feature">More about guest invitation feature</a>.</td>
+</tr>
+<tr>
+<td><code>can_drag_drop_folder_to_sync</code></td>
+<td>Start syncing a local folder by dragging it into the desktop sync client.</td>
+<td><code>default</code>: <code>True</code>; <code>guest</code>: <code>False</code></td>
+<td>Applies to the drag-and-drop workflow.</td>
+</tr>
+<tr>
+<td><code>can_connect_with_android_clients</code></td>
+<td>Sign in from the Seafile Android app.</td>
+<td><code>default</code>: <code>True</code>; <code>guest</code>: <code>False</code></td>
+<td>—</td>
+</tr>
+<tr>
+<td><code>can_connect_with_ios_clients</code></td>
+<td>Sign in from the Seafile iOS app.</td>
+<td><code>default</code>: <code>True</code>; <code>guest</code>: <code>False</code></td>
+<td>—</td>
+</tr>
+<tr>
+<td><code>can_connect_with_desktop_clients</code></td>
+<td>Sign in from a Seafile desktop client.</td>
+<td><code>default</code>: <code>True</code>; <code>guest</code>: <code>False</code></td>
+<td>—</td>
+</tr>
+<tr>
+<td><code>can_export_files_via_mobile_client</code></td>
+<td>Export files from a Seafile mobile app.</td>
+<td><code>default</code>: <code>True</code>; <code>guest</code>: <code>False</code></td>
+<td>Mobile sign-in is controlled separately for Android and iOS.</td>
+</tr>
+<tr>
+<td><code>storage_ids</code></td>
+<td>Specify which storage backends users with the role can select when creating a library.</td>
+<td>Both: <code>[]</code></td>
+<td>Applies when <code>STORAGE_CLASS_MAPPING_POLICY = 'ROLE_BASED'</code>. See <a href="../../setup/setup_with_multiple_storage_backends/">Multiple storage backends</a>.</td>
+</tr>
+<tr>
+<td><code>role_quota</code></td>
+<td>Set a storage quota for users with the role, for example <code>'100G'</code>.</td>
+<td>Both: <code>''</code></td>
+<td>An empty string sets no role quota override. A configured quota is applied when a user with the role signs in.</td>
+</tr>
+<tr>
+<td><code>can_create_wiki</code></td>
+<td>Create wikis.</td>
+<td><code>default</code>: <code>True</code>; <code>guest</code>: <code>False</code></td>
+<td>Requires <code>ENABLE_WIKI = True</code>.</td>
+</tr>
+<tr>
+<td><code>can_publish_wiki</code></td>
+<td>Publish a wiki at a URL that anonymous visitors can access.</td>
+<td><code>default</code>: <code>True</code>; <code>guest</code>: <code>False</code></td>
+<td>Requires <code>ENABLE_WIKI = True</code>.</td>
+</tr>
+<tr>
+<td><code>upload_rate_limit</code></td>
+<td>Set the role's upload speed limit in KB/s (1 KB = 1,000 bytes).</td>
+<td>Both: <code>0</code></td>
+<td><code>0</code> sets no role speed limit. See <a href="#applying-transfer-speed-limits">Applying transfer speed limits</a>.</td>
+</tr>
+<tr>
+<td><code>download_rate_limit</code></td>
+<td>Set the role's download speed limit in KB/s (1 KB = 1,000 bytes).</td>
+<td>Both: <code>0</code></td>
+<td><code>0</code> sets no role speed limit. See <a href="#applying-transfer-speed-limits">Applying transfer speed limits</a>.</td>
+</tr>
+<tr>
+<td><code>monthly_download_traffic_limit</code></td>
+<td>Set the monthly download allowance for a user outside an organization.</td>
+<td>Both: <code>''</code></td>
+<td>See <a href="#monthly-traffic-limits">Monthly traffic limits</a>.</td>
+</tr>
+<tr>
+<td><code>monthly_download_traffic_limit_per_user</code></td>
+<td>Set the monthly download allowance per member-quota unit for an organization with the role.</td>
+<td>Both: <code>''</code></td>
+<td>A download allowance set directly for the organization takes precedence. See <a href="#monthly-traffic-limits">Monthly traffic limits</a>.</td>
+</tr>
+<tr>
+<td><code>monthly_upload_traffic_limit</code></td>
+<td>Set the monthly upload allowance for a user outside an organization.</td>
+<td>Both: <code>''</code></td>
+<td>See <a href="#monthly-traffic-limits">Monthly traffic limits</a>.</td>
+</tr>
+<tr>
+<td><code>monthly_upload_traffic_limit_per_user</code></td>
+<td>Set the monthly upload allowance per member-quota unit for an organization with the role.</td>
+<td>Both: <code>''</code></td>
+<td>See <a href="#monthly-traffic-limits">Monthly traffic limits</a>.</td>
+</tr>
+<tr>
+<td><code>can_choose_office_suite</code></td>
+<td>Choose which online Office suite a library uses.</td>
+<td><code>default</code>: <code>True</code>; <code>guest</code>: <code>False</code></td>
+<td>Pro only, when multiple suites are enabled. Setting this to <code>False</code> hides the selector without changing how files open. See <a href="https://plus.seafile.com/wiki/publish/seafile-wiki/FGbr/">Configure multiple Office suites</a>.</td>
+</tr>
+<tr>
+<td><code>monthly_ai_credit_per_user</code></td>
+<td>Set the monthly Seafile AI credit allowance.</td>
+<td><code>default</code>: <code>-1</code>; <code>guest</code>: Not set</td>
+<td><code>-1</code> means unlimited. For an organization, the shared allowance is the role value multiplied by its member quota. See <a href="../../extension/seafile-ai/#enable-ai-usage-statistics">AI usage statistics</a>.</td>
+</tr>
+<tr>
+<td><code>can_use_sso_in_multi_tenancy</code></td>
+<td>Allow an organization with the role to use its own ADFS/SAML single sign-on.</td>
+<td><code>default</code>: <code>True</code>; <code>guest</code>: <code>False</code></td>
+<td>Uses the organization's role and requires <code>ENABLE_MULTI_ADFS = True</code>. See <a href="../multi_tenancy/">Multi-tenancy</a>.</td>
+</tr>
+</tbody>
+</table>
+<h3 id="applying-transfer-speed-limits">Applying transfer speed limits<a class="headerlink" href="#applying-transfer-speed-limits" title="Permanent link">&para;</a></h3>
+<p>After changing <code>upload_rate_limit</code> or <code>download_rate_limit</code>, run the following command from the <code>seafile-server-latest</code> directory to apply the settings:</p>
 <div class="highlight"><pre><span></span><code>./seahub.sh<span class="w"> </span>python-env<span class="w"> </span>python3<span class="w"> </span>seahub/manage.py<span class="w"> </span>set_user_role_upload_download_rate_limit
 </code></pre></div>
-</div>
-</li>
-<li>
-<p>Monthly traffic limits measure transferred bytes in a calendar month. They are different from <code>upload_rate_limit</code> and <code>download_rate_limit</code>, which limit transfer speed. When a monthly allowance is exceeded, Seafile reduces the relevant upload or download speed to the rate set by <code>UPLOAD_LIMIT_WHEN_THROTTLE</code> or <code>DOWNLOAD_LIMIT_WHEN_THROTTLE</code> (both default to <code>1k</code>, i.e. 1 KB/s).</p>
-<ul>
-<li><code>monthly_download_traffic_limit</code> and <code>monthly_upload_traffic_limit</code> set the monthly download and upload allowance for a non-organization user with the role.</li>
-<li><code>monthly_download_traffic_limit_per_user</code> and <code>monthly_upload_traffic_limit_per_user</code> set the corresponding organization allowance per member-quota unit. The organization allowance is the configured value multiplied by its member quota.</li>
-<li>Values use quota units such as <code>500M</code> and <code>100G</code>. An empty value means no monthly allowance.</li>
-<li>Upload and download are measured and throttled independently. The counters include web, share-link, and synchronization transfers.</li>
-</ul>
-</li>
-<li>
-<p><code>can_drag_drop_folder_to_sync</code>: allow or deny user to sync folder by draging and droping</p>
-</li>
-<li>
-<p><code>can_export_files_via_mobile_client</code>: allow or deny user to export files in using mobile client</p>
-</li>
-</ul>
-<p>Seafile comes with two build-in roles <code>default</code> and <code>guest</code>, a default user is a normal user with permissions as followings:</p>
-<div class="highlight"><pre><span></span><code>    <span class="s1">'default'</span><span class="p">:</span> <span class="p">{</span>
-        <span class="s1">'can_add_repo'</span><span class="p">:</span> <span class="kc">True</span><span class="p">,</span>
-        <span class="s1">'can_share_repo'</span><span class="p">:</span> <span class="kc">True</span><span class="p">,</span>
-        <span class="s1">'can_add_group'</span><span class="p">:</span> <span class="kc">True</span><span class="p">,</span>
-        <span class="s1">'can_view_org'</span><span class="p">:</span> <span class="kc">True</span><span class="p">,</span>
-        <span class="s1">'can_add_public_repo'</span><span class="p">:</span> <span class="kc">False</span><span class="p">,</span>
-        <span class="s1">'can_use_global_address_book'</span><span class="p">:</span> <span class="kc">True</span><span class="p">,</span>
-        <span class="s1">'can_generate_share_link'</span><span class="p">:</span> <span class="kc">True</span><span class="p">,</span>
-        <span class="s1">'can_generate_upload_link'</span><span class="p">:</span> <span class="kc">True</span><span class="p">,</span>
-        <span class="s1">'can_send_share_link_mail'</span><span class="p">:</span> <span class="kc">True</span><span class="p">,</span>
-        <span class="s1">'can_invite_guest'</span><span class="p">:</span> <span class="kc">False</span><span class="p">,</span>
-        <span class="s1">'can_drag_drop_folder_to_sync'</span><span class="p">:</span> <span class="kc">True</span><span class="p">,</span>
-        <span class="s1">'can_connect_with_android_clients'</span><span class="p">:</span> <span class="kc">True</span><span class="p">,</span>
-        <span class="s1">'can_connect_with_ios_clients'</span><span class="p">:</span> <span class="kc">True</span><span class="p">,</span>
-        <span class="s1">'can_connect_with_desktop_clients'</span><span class="p">:</span> <span class="kc">True</span><span class="p">,</span>
-        <span class="s1">'can_export_files_via_mobile_client'</span><span class="p">:</span> <span class="kc">True</span><span class="p">,</span>
-        <span class="s1">'storage_ids'</span><span class="p">:</span> <span class="p">[],</span>
-        <span class="s1">'role_quota'</span><span class="p">:</span> <span class="s1">''</span><span class="p">,</span>
-        <span class="s1">'can_create_wiki'</span><span class="p">:</span> <span class="kc">True</span><span class="p">,</span>
-        <span class="s1">'can_publish_wiki'</span><span class="p">:</span> <span class="kc">True</span><span class="p">,</span>
-        <span class="s1">'upload_rate_limit'</span><span class="p">:</span> <span class="mi">0</span><span class="p">,</span>  <span class="c1"># unit: kb/s</span>
-        <span class="s1">'download_rate_limit'</span><span class="p">:</span> <span class="mi">0</span><span class="p">,</span>
-        <span class="s1">'monthly_download_traffic_limit'</span><span class="p">:</span> <span class="s1">'100G'</span><span class="p">,</span>
-        <span class="s1">'monthly_download_traffic_limit_per_user'</span><span class="p">:</span> <span class="s1">'100G'</span><span class="p">,</span>
-        <span class="s1">'monthly_upload_traffic_limit'</span><span class="p">:</span> <span class="s1">'50G'</span><span class="p">,</span>
-        <span class="s1">'monthly_upload_traffic_limit_per_user'</span><span class="p">:</span> <span class="s1">'50G'</span><span class="p">,</span>
-        <span class="s1">'can_choose_office_suite'</span><span class="p">:</span> <span class="kc">True</span><span class="p">,</span>
-        <span class="s1">'monthly_ai_credit_per_user'</span><span class="p">:</span> <span class="o">-</span><span class="mi">1</span><span class="p">,</span>
-        <span class="s1">'can_use_sso_in_multi_tenancy'</span><span class="p">:</span> <span class="kc">True</span><span class="p">,</span>
-    <span class="p">},</span>
-</code></pre></div>
-<p>While a guest user can only read files/folders in the system, here are the permissions for a guest user:</p>
-<div class="highlight"><pre><span></span><code>    <span class="s1">'guest'</span><span class="p">:</span> <span class="p">{</span>
-        <span class="s1">'can_add_repo'</span><span class="p">:</span> <span class="kc">False</span><span class="p">,</span>
-        <span class="s1">'can_share_repo'</span><span class="p">:</span> <span class="kc">False</span><span class="p">,</span>
-        <span class="s1">'can_add_group'</span><span class="p">:</span> <span class="kc">False</span><span class="p">,</span>
-        <span class="s1">'can_view_org'</span><span class="p">:</span> <span class="kc">False</span><span class="p">,</span>
-        <span class="s1">'can_add_public_repo'</span><span class="p">:</span> <span class="kc">False</span><span class="p">,</span>
-        <span class="s1">'can_use_global_address_book'</span><span class="p">:</span> <span class="kc">False</span><span class="p">,</span>
-        <span class="s1">'can_generate_share_link'</span><span class="p">:</span> <span class="kc">False</span><span class="p">,</span>
-        <span class="s1">'can_generate_upload_link'</span><span class="p">:</span> <span class="kc">False</span><span class="p">,</span>
-        <span class="s1">'can_send_share_link_mail'</span><span class="p">:</span> <span class="kc">False</span><span class="p">,</span>
-        <span class="s1">'can_invite_guest'</span><span class="p">:</span> <span class="kc">False</span><span class="p">,</span>
-        <span class="s1">'can_drag_drop_folder_to_sync'</span><span class="p">:</span> <span class="kc">False</span><span class="p">,</span>
-        <span class="s1">'can_connect_with_android_clients'</span><span class="p">:</span> <span class="kc">False</span><span class="p">,</span>
-        <span class="s1">'can_connect_with_ios_clients'</span><span class="p">:</span> <span class="kc">False</span><span class="p">,</span>
-        <span class="s1">'can_connect_with_desktop_clients'</span><span class="p">:</span> <span class="kc">False</span><span class="p">,</span>
-        <span class="s1">'can_export_files_via_mobile_client'</span><span class="p">:</span> <span class="kc">False</span><span class="p">,</span>
-        <span class="s1">'storage_ids'</span><span class="p">:</span> <span class="p">[],</span>
-        <span class="s1">'role_quota'</span><span class="p">:</span> <span class="s1">''</span><span class="p">,</span>
-        <span class="s1">'can_create_wiki'</span><span class="p">:</span> <span class="kc">False</span><span class="p">,</span>
-        <span class="s1">'can_publish_wiki'</span><span class="p">:</span> <span class="kc">False</span><span class="p">,</span>
-        <span class="s1">'upload_rate_limit'</span><span class="p">:</span> <span class="mi">0</span><span class="p">,</span>
-        <span class="s1">'download_rate_limit'</span><span class="p">:</span> <span class="mi">0</span><span class="p">,</span>
-        <span class="s1">'monthly_download_traffic_limit'</span><span class="p">:</span> <span class="s1">'10G'</span><span class="p">,</span>
-        <span class="s1">'monthly_download_traffic_limit_per_user'</span><span class="p">:</span> <span class="s1">'10G'</span><span class="p">,</span>
-        <span class="s1">'monthly_upload_traffic_limit'</span><span class="p">:</span> <span class="s1">'5G'</span><span class="p">,</span>
-        <span class="s1">'monthly_upload_traffic_limit_per_user'</span><span class="p">:</span> <span class="s1">'5G'</span><span class="p">,</span>
-        <span class="s1">'can_choose_office_suite'</span><span class="p">:</span> <span class="kc">False</span><span class="p">,</span>
-        <span class="s1">'can_use_sso_in_multi_tenancy'</span><span class="p">:</span> <span class="kc">False</span><span class="p">,</span>
-    <span class="p">},</span>
-</code></pre></div>
-<h2 id="edit-build-in-roles">Edit build-in roles<a class="headerlink" href="#edit-build-in-roles" title="Permanent link">&para;</a></h2>
-<p>If you want to edit the permissions of build-in roles, e.g. default users can invite guest, guest users can view repos in organization, you can add following lines to <code>seahub_settings.py</code> with corresponding permissions set to <code>True</code>.</p>
+<h3 id="monthly-traffic-limits">Monthly traffic limits<a class="headerlink" href="#monthly-traffic-limits" title="Permanent link">&para;</a></h3>
+<p>Monthly allowances measure bytes transferred in a calendar month. Use quota strings such as <code>'500M'</code> or <code>'100G'</code>; <code>''</code> means there is no monthly limit set by the role. For organization traffic, the shared allowance is the value of the corresponding <code>*_per_user</code> setting multiplied by the organization's member quota.</p>
+<p>Seafile counts web, share-link, and synchronization transfers. Uploads and downloads are counted and throttled independently. When one allowance is exceeded, Seafile reduces the corresponding speed to <code>UPLOAD_LIMIT_WHEN_THROTTLE</code> or <code>DOWNLOAD_LIMIT_WHEN_THROTTLE</code> (both default to <code>'1k'</code>, or 1 KB/s).</p>
+<h2 id="edit-built-in-roles">Edit built-in roles<a class="headerlink" href="#edit-built-in-roles" title="Permanent link">&para;</a></h2>
+<p>Specify only the settings you want to override. For example, the following configuration lets <code>default</code> users invite guests and, outside cloud and multi-tenancy modes, lets <code>guest</code> users see libraries shared with the organization. The transfer limits shown are example overrides.</p>
 <div class="highlight"><pre><span></span><code><span class="n">ENABLED_ROLE_PERMISSIONS</span> <span class="o">=</span> <span class="p">{</span>
     <span class="s1">'default'</span><span class="p">:</span> <span class="p">{</span>
-        <span class="s1">'can_add_repo'</span><span class="p">:</span> <span class="kc">True</span><span class="p">,</span>
-        <span class="s1">'can_share_repo'</span><span class="p">:</span> <span class="kc">True</span><span class="p">,</span>
-        <span class="s1">'can_add_group'</span><span class="p">:</span> <span class="kc">True</span><span class="p">,</span>
-        <span class="s1">'can_view_org'</span><span class="p">:</span> <span class="kc">True</span><span class="p">,</span>
-        <span class="s1">'can_add_public_repo'</span><span class="p">:</span> <span class="kc">False</span><span class="p">,</span>
-        <span class="s1">'can_use_global_address_book'</span><span class="p">:</span> <span class="kc">True</span><span class="p">,</span>
-        <span class="s1">'can_generate_share_link'</span><span class="p">:</span> <span class="kc">True</span><span class="p">,</span>
-        <span class="s1">'can_generate_upload_link'</span><span class="p">:</span> <span class="kc">True</span><span class="p">,</span>
-        <span class="s1">'can_send_share_link_mail'</span><span class="p">:</span> <span class="kc">True</span><span class="p">,</span>
-        <span class="s1">'can_invite_guest'</span><span class="p">:</span> <span class="kc">False</span><span class="p">,</span>
-        <span class="s1">'can_drag_drop_folder_to_sync'</span><span class="p">:</span> <span class="kc">True</span><span class="p">,</span>
-        <span class="s1">'can_connect_with_android_clients'</span><span class="p">:</span> <span class="kc">True</span><span class="p">,</span>
-        <span class="s1">'can_connect_with_ios_clients'</span><span class="p">:</span> <span class="kc">True</span><span class="p">,</span>
-        <span class="s1">'can_connect_with_desktop_clients'</span><span class="p">:</span> <span class="kc">True</span><span class="p">,</span>
-        <span class="s1">'can_export_files_via_mobile_client'</span><span class="p">:</span> <span class="kc">True</span><span class="p">,</span>
-        <span class="s1">'storage_ids'</span><span class="p">:</span> <span class="p">[],</span>
-        <span class="s1">'role_quota'</span><span class="p">:</span> <span class="s1">''</span><span class="p">,</span>
-        <span class="s1">'can_create_wiki'</span><span class="p">:</span> <span class="kc">True</span><span class="p">,</span>
-        <span class="s1">'can_publish_wiki'</span><span class="p">:</span> <span class="kc">True</span><span class="p">,</span>
-        <span class="s1">'upload_rate_limit'</span><span class="p">:</span> <span class="mi">2000</span><span class="p">,</span>  <span class="c1"># unit: kb/s</span>
+        <span class="s1">'can_invite_guest'</span><span class="p">:</span> <span class="kc">True</span><span class="p">,</span>
+        <span class="s1">'upload_rate_limit'</span><span class="p">:</span> <span class="mi">2000</span><span class="p">,</span>  <span class="c1"># KB/s</span>
         <span class="s1">'download_rate_limit'</span><span class="p">:</span> <span class="mi">4000</span><span class="p">,</span>
         <span class="s1">'monthly_download_traffic_limit'</span><span class="p">:</span> <span class="s1">'100G'</span><span class="p">,</span>
         <span class="s1">'monthly_download_traffic_limit_per_user'</span><span class="p">:</span> <span class="s1">'100G'</span><span class="p">,</span>
         <span class="s1">'monthly_upload_traffic_limit'</span><span class="p">:</span> <span class="s1">'50G'</span><span class="p">,</span>
         <span class="s1">'monthly_upload_traffic_limit_per_user'</span><span class="p">:</span> <span class="s1">'50G'</span><span class="p">,</span>
-        <span class="s1">'can_choose_office_suite'</span><span class="p">:</span> <span class="kc">True</span><span class="p">,</span>
-        <span class="s1">'monthly_ai_credit_per_user'</span><span class="p">:</span> <span class="o">-</span><span class="mi">1</span><span class="p">,</span>
-        <span class="s1">'can_use_sso_in_multi_tenancy'</span><span class="p">:</span> <span class="kc">True</span><span class="p">,</span>
     <span class="p">},</span>
     <span class="s1">'guest'</span><span class="p">:</span> <span class="p">{</span>
-        <span class="s1">'can_add_repo'</span><span class="p">:</span> <span class="kc">False</span><span class="p">,</span>
-        <span class="s1">'can_share_repo'</span><span class="p">:</span> <span class="kc">False</span><span class="p">,</span>
-        <span class="s1">'can_add_group'</span><span class="p">:</span> <span class="kc">False</span><span class="p">,</span>
-        <span class="s1">'can_view_org'</span><span class="p">:</span> <span class="kc">False</span><span class="p">,</span>
-        <span class="s1">'can_add_public_repo'</span><span class="p">:</span> <span class="kc">False</span><span class="p">,</span>
-        <span class="s1">'can_use_global_address_book'</span><span class="p">:</span> <span class="kc">False</span><span class="p">,</span>
-        <span class="s1">'can_generate_share_link'</span><span class="p">:</span> <span class="kc">False</span><span class="p">,</span>
-        <span class="s1">'can_generate_upload_link'</span><span class="p">:</span> <span class="kc">False</span><span class="p">,</span>
-        <span class="s1">'can_send_share_link_mail'</span><span class="p">:</span> <span class="kc">False</span><span class="p">,</span>
-        <span class="s1">'can_invite_guest'</span><span class="p">:</span> <span class="kc">False</span><span class="p">,</span>
-        <span class="s1">'can_drag_drop_folder_to_sync'</span><span class="p">:</span> <span class="kc">False</span><span class="p">,</span>
-        <span class="s1">'can_connect_with_android_clients'</span><span class="p">:</span> <span class="kc">False</span><span class="p">,</span>
-        <span class="s1">'can_connect_with_ios_clients'</span><span class="p">:</span> <span class="kc">False</span><span class="p">,</span>
-        <span class="s1">'can_connect_with_desktop_clients'</span><span class="p">:</span> <span class="kc">False</span><span class="p">,</span>
-        <span class="s1">'can_export_files_via_mobile_client'</span><span class="p">:</span> <span class="kc">False</span><span class="p">,</span>
-        <span class="s1">'storage_ids'</span><span class="p">:</span> <span class="p">[],</span>
-        <span class="s1">'role_quota'</span><span class="p">:</span> <span class="s1">''</span><span class="p">,</span>
-        <span class="s1">'can_create_wiki'</span><span class="p">:</span> <span class="kc">False</span><span class="p">,</span>
-        <span class="s1">'can_publish_wiki'</span><span class="p">:</span> <span class="kc">False</span><span class="p">,</span>
+        <span class="s1">'can_view_org'</span><span class="p">:</span> <span class="kc">True</span><span class="p">,</span>
         <span class="s1">'upload_rate_limit'</span><span class="p">:</span> <span class="mi">100</span><span class="p">,</span>
         <span class="s1">'download_rate_limit'</span><span class="p">:</span> <span class="mi">200</span><span class="p">,</span>
         <span class="s1">'monthly_download_traffic_limit'</span><span class="p">:</span> <span class="s1">'10G'</span><span class="p">,</span>
         <span class="s1">'monthly_download_traffic_limit_per_user'</span><span class="p">:</span> <span class="s1">'10G'</span><span class="p">,</span>
         <span class="s1">'monthly_upload_traffic_limit'</span><span class="p">:</span> <span class="s1">'5G'</span><span class="p">,</span>
         <span class="s1">'monthly_upload_traffic_limit_per_user'</span><span class="p">:</span> <span class="s1">'5G'</span><span class="p">,</span>
-        <span class="s1">'can_choose_office_suite'</span><span class="p">:</span> <span class="kc">False</span><span class="p">,</span>
-        <span class="s1">'can_use_sso_in_multi_tenancy'</span><span class="p">:</span> <span class="kc">False</span><span class="p">,</span>
-    <span class="p">}</span>
+    <span class="p">},</span>
 <span class="p">}</span>
 </code></pre></div>
 <h3 id="more-about-guest-invitation-feature">More about guest invitation feature<a class="headerlink" href="#more-about-guest-invitation-feature" title="Permanent link">&para;</a></h3>
@@ -6271,96 +6387,11 @@ INVITATIONS_TOKEN_AGE = 72 # hours
 <p>After that, email address "a@a.com", any email address ends with "@a-a-a.com" and any email address ends with "@foo.com" or "@bar.com" will not be allowed.</p>
 </div>
 <h2 id="add-custom-roles">Add custom roles<a class="headerlink" href="#add-custom-roles" title="Permanent link">&para;</a></h2>
-<p>If you want to add a new role and assign some users with this role, e.g. new role <code>employee</code> can invite guest and can create public library and have all other permissions a default user has, you can add following lines to <code>seahub_settings.py</code></p>
+<p>A custom role starts with Seahub's built-in <code>default</code> values, before any overrides you make to the <code>default</code> role. For example, add an <code>employee</code> entry to <code>ENABLED_ROLE_PERMISSIONS</code> in <code>seahub_settings.py</code> to allow employees to invite guests and create public libraries, subject to the requirements in the table above. If you already have an <code>ENABLED_ROLE_PERMISSIONS</code> dictionary, add the new role to that dictionary:</p>
 <div class="highlight"><pre><span></span><code><span class="n">ENABLED_ROLE_PERMISSIONS</span> <span class="o">=</span> <span class="p">{</span>
-    <span class="s1">'default'</span><span class="p">:</span> <span class="p">{</span>
-        <span class="s1">'can_add_repo'</span><span class="p">:</span> <span class="kc">True</span><span class="p">,</span>
-        <span class="s1">'can_share_repo'</span><span class="p">:</span> <span class="kc">True</span><span class="p">,</span>
-        <span class="s1">'can_add_group'</span><span class="p">:</span> <span class="kc">True</span><span class="p">,</span>
-        <span class="s1">'can_view_org'</span><span class="p">:</span> <span class="kc">True</span><span class="p">,</span>
-        <span class="s1">'can_add_public_repo'</span><span class="p">:</span> <span class="kc">False</span><span class="p">,</span>
-        <span class="s1">'can_use_global_address_book'</span><span class="p">:</span> <span class="kc">True</span><span class="p">,</span>
-        <span class="s1">'can_generate_share_link'</span><span class="p">:</span> <span class="kc">True</span><span class="p">,</span>
-        <span class="s1">'can_generate_upload_link'</span><span class="p">:</span> <span class="kc">True</span><span class="p">,</span>
-        <span class="s1">'can_send_share_link_mail'</span><span class="p">:</span> <span class="kc">True</span><span class="p">,</span>
-        <span class="s1">'can_invite_guest'</span><span class="p">:</span> <span class="kc">False</span><span class="p">,</span>
-        <span class="s1">'can_drag_drop_folder_to_sync'</span><span class="p">:</span> <span class="kc">True</span><span class="p">,</span>
-        <span class="s1">'can_connect_with_android_clients'</span><span class="p">:</span> <span class="kc">True</span><span class="p">,</span>
-        <span class="s1">'can_connect_with_ios_clients'</span><span class="p">:</span> <span class="kc">True</span><span class="p">,</span>
-        <span class="s1">'can_connect_with_desktop_clients'</span><span class="p">:</span> <span class="kc">True</span><span class="p">,</span>
-        <span class="s1">'can_export_files_via_mobile_client'</span><span class="p">:</span> <span class="kc">True</span><span class="p">,</span>
-        <span class="s1">'storage_ids'</span><span class="p">:</span> <span class="p">[],</span>
-        <span class="s1">'role_quota'</span><span class="p">:</span> <span class="s1">''</span><span class="p">,</span>
-        <span class="s1">'can_create_wiki'</span><span class="p">:</span> <span class="kc">True</span><span class="p">,</span>
-        <span class="s1">'can_publish_wiki'</span><span class="p">:</span> <span class="kc">True</span><span class="p">,</span>
-        <span class="s1">'upload_rate_limit'</span><span class="p">:</span> <span class="mi">2000</span><span class="p">,</span>  <span class="c1"># unit: kb/s</span>
-        <span class="s1">'download_rate_limit'</span><span class="p">:</span> <span class="mi">4000</span><span class="p">,</span>
-        <span class="s1">'monthly_download_traffic_limit'</span><span class="p">:</span> <span class="s1">'100G'</span><span class="p">,</span>
-        <span class="s1">'monthly_download_traffic_limit_per_user'</span><span class="p">:</span> <span class="s1">'100G'</span><span class="p">,</span>
-        <span class="s1">'monthly_upload_traffic_limit'</span><span class="p">:</span> <span class="s1">'50G'</span><span class="p">,</span>
-        <span class="s1">'monthly_upload_traffic_limit_per_user'</span><span class="p">:</span> <span class="s1">'50G'</span><span class="p">,</span>
-        <span class="s1">'can_choose_office_suite'</span><span class="p">:</span> <span class="kc">True</span><span class="p">,</span>
-        <span class="s1">'monthly_ai_credit_per_user'</span><span class="p">:</span> <span class="o">-</span><span class="mi">1</span><span class="p">,</span>
-        <span class="s1">'can_use_sso_in_multi_tenancy'</span><span class="p">:</span> <span class="kc">True</span><span class="p">,</span>
-    <span class="p">},</span>
-    <span class="s1">'guest'</span><span class="p">:</span> <span class="p">{</span>
-        <span class="s1">'can_add_repo'</span><span class="p">:</span> <span class="kc">False</span><span class="p">,</span>
-        <span class="s1">'can_share_repo'</span><span class="p">:</span> <span class="kc">False</span><span class="p">,</span>
-        <span class="s1">'can_add_group'</span><span class="p">:</span> <span class="kc">False</span><span class="p">,</span>
-        <span class="s1">'can_view_org'</span><span class="p">:</span> <span class="kc">False</span><span class="p">,</span>
-        <span class="s1">'can_add_public_repo'</span><span class="p">:</span> <span class="kc">False</span><span class="p">,</span>
-        <span class="s1">'can_use_global_address_book'</span><span class="p">:</span> <span class="kc">False</span><span class="p">,</span>
-        <span class="s1">'can_generate_share_link'</span><span class="p">:</span> <span class="kc">False</span><span class="p">,</span>
-        <span class="s1">'can_generate_upload_link'</span><span class="p">:</span> <span class="kc">False</span><span class="p">,</span>
-        <span class="s1">'can_send_share_link_mail'</span><span class="p">:</span> <span class="kc">False</span><span class="p">,</span>
-        <span class="s1">'can_invite_guest'</span><span class="p">:</span> <span class="kc">False</span><span class="p">,</span>
-        <span class="s1">'can_drag_drop_folder_to_sync'</span><span class="p">:</span> <span class="kc">False</span><span class="p">,</span>
-        <span class="s1">'can_connect_with_android_clients'</span><span class="p">:</span> <span class="kc">False</span><span class="p">,</span>
-        <span class="s1">'can_connect_with_ios_clients'</span><span class="p">:</span> <span class="kc">False</span><span class="p">,</span>
-        <span class="s1">'can_connect_with_desktop_clients'</span><span class="p">:</span> <span class="kc">False</span><span class="p">,</span>
-        <span class="s1">'can_export_files_via_mobile_client'</span><span class="p">:</span> <span class="kc">False</span><span class="p">,</span>
-        <span class="s1">'storage_ids'</span><span class="p">:</span> <span class="p">[],</span>
-        <span class="s1">'role_quota'</span><span class="p">:</span> <span class="s1">''</span><span class="p">,</span>
-        <span class="s1">'can_create_wiki'</span><span class="p">:</span> <span class="kc">False</span><span class="p">,</span>
-        <span class="s1">'can_publish_wiki'</span><span class="p">:</span> <span class="kc">False</span><span class="p">,</span>
-        <span class="s1">'upload_rate_limit'</span><span class="p">:</span> <span class="mi">100</span><span class="p">,</span>
-        <span class="s1">'download_rate_limit'</span><span class="p">:</span> <span class="mi">200</span><span class="p">,</span>
-        <span class="s1">'monthly_download_traffic_limit'</span><span class="p">:</span> <span class="s1">''</span><span class="p">,</span>
-        <span class="s1">'monthly_download_traffic_limit_per_user'</span><span class="p">:</span> <span class="s1">''</span><span class="p">,</span>
-        <span class="s1">'monthly_upload_traffic_limit'</span><span class="p">:</span> <span class="s1">''</span><span class="p">,</span>
-        <span class="s1">'monthly_upload_traffic_limit_per_user'</span><span class="p">:</span> <span class="s1">''</span><span class="p">,</span>
-        <span class="s1">'can_choose_office_suite'</span><span class="p">:</span> <span class="kc">False</span><span class="p">,</span>
-        <span class="s1">'can_use_sso_in_multi_tenancy'</span><span class="p">:</span> <span class="kc">False</span><span class="p">,</span>
-    <span class="p">},</span>
     <span class="s1">'employee'</span><span class="p">:</span> <span class="p">{</span>
-        <span class="s1">'can_add_repo'</span><span class="p">:</span> <span class="kc">True</span><span class="p">,</span>
-        <span class="s1">'can_share_repo'</span><span class="p">:</span> <span class="kc">True</span><span class="p">,</span>
-        <span class="s1">'can_add_group'</span><span class="p">:</span> <span class="kc">True</span><span class="p">,</span>
-        <span class="s1">'can_view_org'</span><span class="p">:</span> <span class="kc">True</span><span class="p">,</span>
         <span class="s1">'can_add_public_repo'</span><span class="p">:</span> <span class="kc">True</span><span class="p">,</span>
-        <span class="s1">'can_use_global_address_book'</span><span class="p">:</span> <span class="kc">True</span><span class="p">,</span>
-        <span class="s1">'can_generate_share_link'</span><span class="p">:</span> <span class="kc">True</span><span class="p">,</span>
-        <span class="s1">'can_generate_upload_link'</span><span class="p">:</span> <span class="kc">True</span><span class="p">,</span>
-        <span class="s1">'can_send_share_link_mail'</span><span class="p">:</span> <span class="kc">True</span><span class="p">,</span>
         <span class="s1">'can_invite_guest'</span><span class="p">:</span> <span class="kc">True</span><span class="p">,</span>
-        <span class="s1">'can_drag_drop_folder_to_sync'</span><span class="p">:</span> <span class="kc">True</span><span class="p">,</span>
-        <span class="s1">'can_connect_with_android_clients'</span><span class="p">:</span> <span class="kc">True</span><span class="p">,</span>
-        <span class="s1">'can_connect_with_ios_clients'</span><span class="p">:</span> <span class="kc">True</span><span class="p">,</span>
-        <span class="s1">'can_connect_with_desktop_clients'</span><span class="p">:</span> <span class="kc">True</span><span class="p">,</span>
-        <span class="s1">'can_export_files_via_mobile_client'</span><span class="p">:</span> <span class="kc">True</span><span class="p">,</span>
-        <span class="s1">'storage_ids'</span><span class="p">:</span> <span class="p">[],</span>
-        <span class="s1">'role_quota'</span><span class="p">:</span> <span class="s1">''</span><span class="p">,</span>
-        <span class="s1">'can_create_wiki'</span><span class="p">:</span> <span class="kc">True</span><span class="p">,</span>
-        <span class="s1">'can_publish_wiki'</span><span class="p">:</span> <span class="kc">True</span><span class="p">,</span>
-        <span class="s1">'upload_rate_limit'</span><span class="p">:</span> <span class="mi">500</span><span class="p">,</span>
-        <span class="s1">'download_rate_limit'</span><span class="p">:</span> <span class="mi">800</span><span class="p">,</span>
-        <span class="s1">'monthly_download_traffic_limit'</span><span class="p">:</span> <span class="s1">''</span><span class="p">,</span>
-        <span class="s1">'monthly_download_traffic_limit_per_user'</span><span class="p">:</span> <span class="s1">''</span><span class="p">,</span>
-        <span class="s1">'monthly_upload_traffic_limit'</span><span class="p">:</span> <span class="s1">''</span><span class="p">,</span>
-        <span class="s1">'monthly_upload_traffic_limit_per_user'</span><span class="p">:</span> <span class="s1">''</span><span class="p">,</span>
-        <span class="s1">'can_choose_office_suite'</span><span class="p">:</span> <span class="kc">True</span><span class="p">,</span>
-        <span class="s1">'monthly_ai_credit_per_user'</span><span class="p">:</span> <span class="o">-</span><span class="mi">1</span><span class="p">,</span> 
-        <span class="s1">'can_use_sso_in_multi_tenancy'</span><span class="p">:</span> <span class="kc">True</span><span class="p">,</span>
     <span class="p">},</span>
 <span class="p">}</span>
 </code></pre></div>
