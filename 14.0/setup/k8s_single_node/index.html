@@ -2832,7 +2832,7 @@
   
   
     <li class="md-nav__item">
-      <a href="../../extension/collabora_online/" class="md-nav__link">
+      <a href="../../extension/libreoffice_online/" class="md-nav__link">
         
   
   
@@ -6271,7 +6271,7 @@ wget<span class="w"> </span>-P<span class="w"> </span>/opt/seafile-k8s-yaml<span
 <div class="highlight"><pre><span></span><code>rm<span class="w"> </span>/opt/seafile-k8s-yaml/seafile-persistentvolume.yaml
 </code></pre></div>
 </div>
-<p>For futher configuration details, you can refer <a href="https://kubernetes.io/docs/tasks/configure-pod-container/">the official documents</a>.</p>
+<p>For further configuration details, you can refer <a href="https://kubernetes.io/docs/tasks/configure-pod-container/">the official documents</a>.</p>
 <h2 id="modify-seafile-envyaml">Modify <code>seafile-env.yaml</code><a class="headerlink" href="#modify-seafile-envyaml" title="Permanent link">&para;</a></h2>
 <p>Edit <code>seafile-env.yaml</code> to configure non-sensitive server settings. This ConfigMap includes the common server, database, cache, storage, extension, and search settings, as well as Kubernetes-specific <code>SEAFILE_LOG_TO_STDOUT</code>, <code>SITE_ROOT</code>, and <code>SEAFILE_MYSQL_DB_PORT</code>. Keep passwords and keys in the <code>seafile-secret</code> Secret created above.</p>
 <div class="highlight"><pre><span></span><code>nano<span class="w"> </span>/opt/seafile-k8s-yaml/seafile-env.yaml
@@ -6297,7 +6297,7 @@ wget<span class="w"> </span>-P<span class="w"> </span>/opt/seafile-k8s-yaml<span
 <div class="highlight"><pre><span></span><code>kubectl<span class="w"> </span>delete<span class="w"> </span>-f<span class="w"> </span>/opt/seafile-k8s-yaml/<span class="w"> </span>-n<span class="w"> </span>seafile
 </code></pre></div>
 <h2 id="advanced-operations">Advanced operations<a class="headerlink" href="#advanced-operations" title="Permanent link">&para;</a></h2>
-<p>Please refer from <a href="../k8s_advanced_management/">here</a> or click <strong><em>Extensions</em></strong> tab for futher Seafile functions</p>
+<p>Please refer from <a href="../k8s_advanced_management/">here</a> or click <strong><em>Extensions</em></strong> tab for further Seafile functions</p>
 
 
 
