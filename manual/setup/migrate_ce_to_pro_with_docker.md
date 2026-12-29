@@ -37,7 +37,7 @@ Modify `.env` based on the old configurations from the old `.env` file. The foll
 | `SEAFILE_IMAGE`                | The Seafile pro docker image, which the tag must be **equal to or newer than** the old Seafile CE docker tag                                                                       | `seafileltd/seafile-pro-mc:14.0-latest`             |
 | `SS_DATA_PATH`                  | The volume directory of SeaSearch data | `/opt/seasearch-data` |
 
-For other fileds (e.g., `SEAFILE_VOLUME`, `SEAFILE_MYSQL_VOLUME`, `SEAFILE_MYSQL_DB_USER`, `SEAFILE_MYSQL_DB_PASSWORD`), **must be consistent** with the old configurations.
+For other fields (e.g., `SEAFILE_VOLUME`, `SEAFILE_MYSQL_VOLUME`, `SEAFILE_MYSQL_DB_USER`, `SEAFILE_MYSQL_DB_PASSWORD`), **must be consistent** with the old configurations.
 
 !!! tip
     For initialization configurations that are not required by SeaSearch (e.g., `INIT_SEAFILE_MYSQL_ROOT_PASSWORD`), you can remove them from `.env` as well. Keep `INIT_SS_ADMIN_USER` and `INIT_SS_ADMIN_PASSWORD` for the first SeaSearch startup.

@@ -161,7 +161,7 @@ Please refer [here](./system_requirements.md) for the details of system requirem
 
         If you encounter the following message, please check the relevant configuration in `my-values.yaml`.
 
-After installing the chart, the Seafile pod should startup automaticlly. 
+After installing the chart, the Seafile pod should startup automatically. 
 
 !!! note "About Seafile service"
     The chart creates a `ClusterIP` Service named `seafile` on port `80`. Enable the chart's `ingress` or `httpRoute` configuration, or expose this Service with an operator-managed Ingress, Gateway, or load balancer.
@@ -285,4 +285,4 @@ helm delete seafile --namespace seafile
 
 For standard external access, use the chart's `ingress` or `httpRoute` configuration above. Refer to [advanced K8S management](./k8s_advanced_management.md) when you need to manage Gateway resources or custom routing rules manually.
 
-On the other hand, you can also click ***Extensions*** tab to explore the futher functions in Seafile.
+On the other hand, you can also click ***Extensions*** tab to explore the further functions in Seafile.

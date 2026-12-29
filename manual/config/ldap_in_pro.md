@@ -58,7 +58,7 @@ Meaning of some options:
 
 Tips for choosing `LDAP_BASE_DN` and `LDAP_ADMIN_DN`:
 
-* To determine the `LDAP_BASE_DN`, you first have to navigate your organization hierachy on the domain controller GUI.
+* To determine the `LDAP_BASE_DN`, you first have to navigate your organization hierarchy on the domain controller GUI.
 
     * If you want to allow all users to use Seafile, you can use `cn=users,dc=yourdomain,dc=com` as `LDAP_BASE_DN` (with proper adjustment for your own needs).
 
@@ -346,7 +346,7 @@ LDAP_USE_PAGED_RESULT = True
 
 ### Follow referrals
 
-Seafile Pro Edition supports auto following referrals in LDAP search. This is useful for partitioned LDAP or AD servers, where users may be spreaded on multiple directory servers. For more information about referrals, you can refer to [this article](https://technet.microsoft.com/en-us/library/cc978014.aspx).
+Seafile Pro Edition supports auto following referrals in LDAP search. This is useful for partitioned LDAP or AD servers, where users may be spread on multiple directory servers. For more information about referrals, you can refer to [this article](https://technet.microsoft.com/en-us/library/cc978014.aspx).
 
 Note: If you get the error like `Invalid credentials`, you can try to set the `LDAP_FOLLOW_REFERRALS = False` to solve the problem:
 

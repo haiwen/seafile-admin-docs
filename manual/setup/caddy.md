@@ -45,7 +45,7 @@ With the `caddy.yml`, a default volume-mount is created: `/opt/seafile-caddy` (a
     openssl req -x509 -nodes -days 365 -newkey rsa:2048 -keyout ./key.pem -out ./cert.pem
     ```
 
-    **Please be aware that custom certicates can not be used for ip-adresses**
+    **Please be aware that custom certificates can not be used for ip-adresses**
 
 Then modify `seafile-server.yml` to enable your custom certificate, by the way, we strongly recommend you to make a backup of `seafile-server.yml` before doing this:
 

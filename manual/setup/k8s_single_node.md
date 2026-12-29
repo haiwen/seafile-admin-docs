@@ -83,7 +83,7 @@ In here we suppose you download the YAML files in `/opt/seafile-k8s-yaml`, which
     rm /opt/seafile-k8s-yaml/seafile-persistentvolume.yaml
     ```
 
-For futher configuration details, you can refer [the official documents](https://kubernetes.io/docs/tasks/configure-pod-container/).
+For further configuration details, you can refer [the official documents](https://kubernetes.io/docs/tasks/configure-pod-container/).
 
 ## Modify `seafile-env.yaml`
 
@@ -126,4 +126,4 @@ kubectl delete -f /opt/seafile-k8s-yaml/ -n seafile
 
 ## Advanced operations
 
-Please refer from [here](./k8s_advanced_management.md) or click ***Extensions*** tab for futher Seafile functions
+Please refer from [here](./k8s_advanced_management.md) or click ***Extensions*** tab for further Seafile functions

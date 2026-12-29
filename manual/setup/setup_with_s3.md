@@ -20,7 +20,7 @@ From Seafile 13, there are two ways to configure S3 storage (**single S3 storage
 
         The configuration options differ for different S3 storage. We'll describe the configurations in separate sections. You also need to add [memory cache configurations](../config/env.md#cache-configurations)
 
-## Setup swith environment variables (recommend)
+## Setup with environment variables (recommend)
 
 From Seafile 13, configuring S3 from environment variables will be supported and will provide a more convenient way. You can refer to the detailed description of this part in the introduction of `.env` file. Generally, 
 

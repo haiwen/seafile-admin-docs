@@ -61,7 +61,7 @@ Meaning of some options:
 
 Tips for choosing `LDAP_BASE_DN` and `LDAP_ADMIN_DN`:
 
-* To determine the `LDAP_BASE_DN`, you first have to navigate your organization hierachy on the domain controller GUI.
+* To determine the `LDAP_BASE_DN`, you first have to navigate your organization hierarchy on the domain controller GUI.
 
     * If you want to allow all users to use Seafile, you can use `cn=users,dc=yourdomain,dc=com` as `LDAP_BASE_DN` (with proper adjustment for your own needs).
 

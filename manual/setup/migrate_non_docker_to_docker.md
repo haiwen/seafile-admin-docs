@@ -1,13 +1,13 @@
 # Migrate from non-docker Seafile deployment to docker
 
 !!! note
-    - This document is written to about the single node, you have to do the following opeartions (except migtating database) in **all nodes** if you are using *Seafile Cluster*
+    - This document is written to about the single node, you have to do the following operations (except migrating database) in **all nodes** if you are using *Seafile Cluster*
     - Normally, we only recommend that you perform the migration operation **on two different machines** according to the solution in this document. If you decide to perform the operation on the same machine, **please pay attention to the corresponding tips in the document**.
 
 The recommended steps to migrate from non-docker deployment to docker deployment on two different machines are:
 
 1. Shutdown the Seafile, Nginx and cache server (e.g., Redis) according to your situations.
-2. Backup MySQL databse and Seafile libraries data.
+2. Backup MySQL database and Seafile libraries data.
 3. Deploy the Seafile Docker in the new machine.
 4. Recover the Seafile libraries and MySQL database in the new machine.
 5. Start Seafile Docker and shutdown the old MySQL (or Mariadb) according to your situations.

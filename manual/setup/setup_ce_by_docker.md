@@ -176,7 +176,7 @@ docker compose up -d
     Done.
     ```
 
-    Finially, you can go to `http://seafile.example.com` to use Seafile.
+    Finally, you can go to `http://seafile.example.com` to use Seafile.
 
 ## Seafile directory structure
 

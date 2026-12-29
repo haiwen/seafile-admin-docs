@@ -8,15 +8,15 @@ Here we use Github as an example. First you should register an OAuth2 client app
 
 ### Configuration
 
-Add the folllowing configurations to seahub_settings.py:
+Add the following configurations to seahub_settings.py:
 
 ```python
 ENABLE_OAUTH = True
 
-# If create new user when he/she logs in Seafile for the first time, defalut `True`.
+# If create new user when he/she logs in Seafile for the first time, default `True`.
 OAUTH_CREATE_UNKNOWN_USER = True
 
-# If active new user when he/she logs in Seafile for the first time, defalut `True`.
+# If active new user when he/she logs in Seafile for the first time, default `True`.
 OAUTH_ACTIVATE_USER_AFTER_CREATION = True
 
 # Usually OAuth works through SSL layer. If your server is not parametrized to allow HTTPS, some method will raise an "oauthlib.oauth2.rfc6749.errors.InsecureTransportError". Set this to `True` to avoid this error.
@@ -74,7 +74,7 @@ If the remote resource server, like Github, uses email to identify an unique use
     }
 ```
 
-The key part `id` stands for an unique identifier of user in Github, this tells Seafile which attribute remote resoure server uses to indentify its user. The value part `True` stands for if this field is mandatory by Seafile.
+The key part `id` stands for an unique identifier of user in Github, this tells Seafile which attribute remote resource server uses to identify its user. The value part `True` stands for if this field is mandatory by Seafile.
 
 Since 11.0 version, Seafile use `uid` as the external unique identifier of the user. It stores `uid` in table `social_auth_usersocialauth` and map it to internal unique identifier used in Seafile. Different OAuth systems have different attributes, which may be: `id` or `uid` or `username`, etc.  And the id/email config `id: (True, email)`  is deprecated. 
 
@@ -114,7 +114,7 @@ If you use a newly deployed 11.0+ Seafile instance, you don't need the `"id": (T
     OAUTH_CLIENT_SECRET = "your-client-secret"
     OAUTH_REDIRECT_URL = 'http{s}://example.com/oauth/callback/'
 
-    # The following shoud NOT be changed if you are using Google as OAuth provider.
+    # The following should NOT be changed if you are using Google as OAuth provider.
     OAUTH_PROVIDER_DOMAIN = 'google.com'
     OAUTH_AUTHORIZATION_URL = 'https://accounts.google.com/o/oauth2/v2/auth'
     OAUTH_TOKEN_URL = 'https://www.googleapis.com/oauth2/v4/token'
