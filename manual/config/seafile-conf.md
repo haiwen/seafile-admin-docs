@@ -314,7 +314,7 @@ Go fileserver caches fs objects in memory. On the one hand, it avoids repeated c
 
 ```
 [fileserver]
-# The unit is in M. Default to 2G.
+# The unit is in M. Default to 4G.
 fs_cache_limit = 100
 ```
 
