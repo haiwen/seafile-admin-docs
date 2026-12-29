@@ -251,7 +251,7 @@ SHIBBOLETH_AFFILIATION_ROLE_MAP = {
 
 ```
 
-After Shibboleth login, Seafile should calcualte user's role from affiliation and SHIBBOLETH_AFFILIATION_ROLE_MAP.
+After Shibboleth login, Seafile should calculate user's role from affiliation and SHIBBOLETH_AFFILIATION_ROLE_MAP.
 
 ### Custom set user role
 

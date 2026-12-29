@@ -32,7 +32,7 @@ You can add/edit roles and permission for users. A role is just a group of users
     - Values use quota units such as `500M` and `100G`. An empty value means no monthly allowance.
     - Upload and download are measured and throttled independently. The counters include web, share-link, and synchronization transfers.
 
-- `can_drag_drop_folder_to_sync`: allow or deny user to sync folder by draging and droping
+- `can_drag_drop_folder_to_sync`: allow or deny user to sync folder by dragging and dropping
 
 - `can_export_files_via_mobile_client`: allow or deny user to export files in using mobile client
 

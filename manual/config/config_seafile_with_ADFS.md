@@ -2,7 +2,7 @@
 
 To use ADFS to log in to your Seafile, you need the following components:
 
-1. A Winodws Server with [ADFS](https://technet.microsoft.com/en-us/library/hh831502.aspx) installed. For configuring and installing ADFS you can see [this article](https://msdn.microsoft.com/en-us/library/gg188612.aspx).
+1. A Windows Server with [ADFS](https://technet.microsoft.com/en-us/library/hh831502.aspx) installed. For configuring and installing ADFS you can see [this article](https://msdn.microsoft.com/en-us/library/gg188612.aspx).
 
 1. A valid SSL certificate for ADFS server, and here we use **adfs-server.adfs.com** as the domain name example.
 
@@ -184,7 +184,7 @@ SAML_CONFIG = {
 
  Relying Party Claim Rules is used for attribute communication between Seafile and users in Windows Domain. 
  
- **Important**: Users in Windows domain must have the **E-mail** value setted.
+ **Important**: Users in Windows domain must have the **E-mail** value set.
  
  1. Right-click on the relying party trust and select **Edit Claim Rules...**
 

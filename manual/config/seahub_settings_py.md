@@ -36,7 +36,7 @@ SECRET_KEY = <your SECRET_KEY>
 The following options affect user registration, password and session.
 
 ```python
-# Enalbe or disalbe registration on web. Default is `False`.
+# Enable or disable registration on web. Default is `False`.
 ENABLE_SIGNUP = False
 
 # Activate or deactivate user when registration complete. Default is `True`.
@@ -67,7 +67,7 @@ FREEZE_USER_ON_LOGIN_FAILED = False
 USER_STRONG_PASSWORD_REQUIRED = False
 
 # Force user to change password when admin add/reset a user.
-# Added in 5.1.1, deafults to True.
+# Added in 5.1.1, defaults to True.
 FORCE_PASSWORD_CHANGE = True
 
 # Age of cookie, in seconds (default: 2 weeks).
@@ -130,7 +130,7 @@ ENABLE_KRB5_LOGIN = True
 ENABLE_SHIBBOLETH_LOGIN = True
 
 # Enable client to open an external browser for single sign on
-# When it is false, the old buitin browser is opened for single sign on
+# When it is false, the old builtin browser is opened for single sign on
 # When it is true, the default browser of the operation system is opened
 # The benefit of using system browser is that it can support hardware 2FA
 # Since 11.0.0, and sync client 9.0.5, drive client 3.0.8
@@ -171,7 +171,7 @@ ENCRYPTED_LIBRARY_VERSION = 2
 #    the number of iterations over time, as GPUs are more and more used for such calculation.
 #    The default number of iterations is 1000. As of 2023, the recommended iterations is 600,000.
 #  - Argon2id: Secure hash algorithm that has high cost even for GPUs. There are 3 parameters that
-#    can be set: time cost, memory cost, and parallelism degree. The parameters are seperated by commas,
+#    can be set: time cost, memory cost, and parallelism degree. The parameters are separated by commas,
 #    e.g. "2,102400,8", which the default parameters used in Seafile. Learn more about this algorithm
 #    on https://github.com/P-H-C/phc-winner-argon2 .
 #
@@ -181,13 +181,13 @@ ENCRYPTED_LIBRARY_PWD_HASH_PARAMS = "2,102400,8"
 # ENCRYPTED_LIBRARY_PWD_HASH_ALGO = "pbkdf2_sha256"
 # ENCRYPTED_LIBRARY_PWD_HASH_PARAMS = "600000"
 
-# mininum length for password of encrypted library
+# minimum length for password of encrypted library
 REPO_PASSWORD_MIN_LENGTH = 8
 
 # force use password when generate a share/upload link (since version 8.0.9)
 SHARE_LINK_FORCE_USE_PASSWORD = False
 
-# mininum length for password for share link (since version 4.4)
+# minimum length for password for share link (since version 4.4)
 SHARE_LINK_PASSWORD_MIN_LENGTH = 8
 
 # LEVEL for the password of a share/upload link
@@ -265,7 +265,7 @@ groovy, rst, patch, go"""
 
 
 # Seafile only generates thumbnails for images smaller than the following size.
-# Since version 6.3.8 pro, suport the psd online preview.
+# Since version 6.3.8 pro, support the psd online preview.
 THUMBNAIL_IMAGE_SIZE_LIMIT = 30 # MB
 
 # Since seafile 14, enable thumbnail for videos (disabled by default).
@@ -297,7 +297,7 @@ SERVER_GOOGLE_MAP_KEY = '<replace with your Google Maps API Key>'
 You should enable cloud mode if you use Seafile with an unknown user base. It disables the organization tab in Seahub's website to ensure that users can't access the user list. Cloud mode provides some nice features like sharing content with unregistered users and sending invitations to them. Therefore you also want to enable user registration. Through the global address book (since version 4.2.3) you can do a search for every user account. So you probably want to disable it.
 
 ```python
-# Enable cloude mode and hide `Organization` tab.
+# Enable cloud mode and hide `Organization` tab.
 CLOUD_MODE = True
 
 # Disable global address book

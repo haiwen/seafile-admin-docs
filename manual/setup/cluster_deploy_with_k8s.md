@@ -55,7 +55,7 @@ In here we suppose you download the YAML files in `/opt/seafile-k8s-yaml`, which
 - `seafile-persistentVolume.yaml` for defining the location of a volume used for persistent storage on the host
 - `seafile-persistentvolumeclaim.yaml` for declaring the use of persistent storage in the container.
 
-For futher configuration details, you can refer [the official documents](https://kubernetes.io/docs/tasks/configure-pod-container/).
+For further configuration details, you can refer [the official documents](https://kubernetes.io/docs/tasks/configure-pod-container/).
 
 !!! tip "Use PV bound from a storage class"
     If you would like to use automatically allocated persistent volume (PV) by a storage class, please modify `seafile-persistentvolumeclaim.yaml` and specify `storageClassName`. On the other hand, the PV defined by `seafile-persistentvolume.yaml` can be disabled:
@@ -84,7 +84,7 @@ kubectl apply -f /opt/seafile-k8s-yaml/ -n seafile
 !!! note "About Seafile cluster initialization"
     When Seafile cluster is initializing, it will run with the following conditions:
 
-    - Only have backend service (i.e., only has the Seafile backend K8S resouce file)
+    - Only have backend service (i.e., only has the Seafile backend K8S resource file)
     - `CLUSTER_INIT_MODE=true`
 
 !!! success
@@ -125,7 +125,7 @@ kubectl apply -f /opt/seafile-k8s-yaml/ -n seafile
     Init success
     ```
 
-    When the initialization is complete, the server will stop automaticlly (because no operations will be performed after the initialization is completed). 
+    When the initialization is complete, the server will stop automatically (because no operations will be performed after the initialization is completed). 
     
     We recommend that you check whether the contents of the configuration files in `/opt/seafile/shared/seafile/conf` are correct when going to next step, which are automatically generated during the initialization process.
 
@@ -160,7 +160,7 @@ Finally you can use the `tar -zcvf` and `tar -zxvf` commands to package the enti
     kubectl delete pods -n seafile $(kubectl get pods -n seafile -o jsonpath='{.items[*].metadata.name}' | grep seafile)
     ```
 
-!!! sucess
+!!! success
     You can [view the pod's log](#container-management) to check the startup progress is normal or not. You can see the following message if server is running normally:
 
     ```
@@ -200,4 +200,4 @@ kubectl delete -f /opt/seafile-k8s-yaml/ -n seafile
 
 ## Advanced operations
 
-Please refer from [here](./k8s_advanced_management.md) or click ***Extensions*** tab for futher Seafile functions
+Please refer from [here](./k8s_advanced_management.md) or click ***Extensions*** tab for further Seafile functions
