@@ -2669,7 +2669,7 @@
   
   
     <li class="md-nav__item">
-      <a href="../../extension/libreoffice_online/" class="md-nav__link">
+      <a href="../../extension/collabora_online/" class="md-nav__link">
         
   
   
@@ -6324,7 +6324,7 @@
 </code></pre></div>
 <h2 id="user-management-options">User management options<a class="headerlink" href="#user-management-options" title="Permanent link">&para;</a></h2>
 <p>The following options affect user registration, password and session.</p>
-<div class="highlight"><pre><span></span><code><span class="c1"># Enable or disable registration on web. Default is `False`.</span>
+<div class="highlight"><pre><span></span><code><span class="c1"># Enalbe or disalbe registration on web. Default is `False`.</span>
 <span class="n">ENABLE_SIGNUP</span> <span class="o">=</span> <span class="kc">False</span>
 
 <span class="c1"># Activate or deactivate user when registration complete. Default is `True`.</span>
@@ -6355,7 +6355,7 @@
 <span class="n">USER_STRONG_PASSWORD_REQUIRED</span> <span class="o">=</span> <span class="kc">False</span>
 
 <span class="c1"># Force user to change password when admin add/reset a user.</span>
-<span class="c1"># Added in 5.1.1, defaults to True.</span>
+<span class="c1"># Added in 5.1.1, deafults to True.</span>
 <span class="n">FORCE_PASSWORD_CHANGE</span> <span class="o">=</span> <span class="kc">True</span>
 
 <span class="c1"># Age of cookie, in seconds (default: 2 weeks).</span>
@@ -6415,7 +6415,7 @@
 <span class="n">ENABLE_SHIBBOLETH_LOGIN</span> <span class="o">=</span> <span class="kc">True</span>
 
 <span class="c1"># Enable client to open an external browser for single sign on</span>
-<span class="c1"># When it is false, the old builtin browser is opened for single sign on</span>
+<span class="c1"># When it is false, the old buitin browser is opened for single sign on</span>
 <span class="c1"># When it is true, the default browser of the operation system is opened</span>
 <span class="c1"># The benefit of using system browser is that it can support hardware 2FA</span>
 <span class="c1"># Since 11.0.0, and sync client 9.0.5, drive client 3.0.8</span>
@@ -6448,7 +6448,7 @@ ENABLE_REPO_SNAPSHOT_LABEL = False
 <span class="c1">#    the number of iterations over time, as GPUs are more and more used for such calculation.</span>
 <span class="c1">#    The default number of iterations is 1000. As of 2023, the recommended iterations is 600,000.</span>
 <span class="c1">#  - Argon2id: Secure hash algorithm that has high cost even for GPUs. There are 3 parameters that</span>
-<span class="c1">#    can be set: time cost, memory cost, and parallelism degree. The parameters are separated by commas,</span>
+<span class="c1">#    can be set: time cost, memory cost, and parallelism degree. The parameters are seperated by commas,</span>
 <span class="c1">#    e.g. "2,102400,8", which the default parameters used in Seafile. Learn more about this algorithm</span>
 <span class="c1">#    on https://github.com/P-H-C/phc-winner-argon2 .</span>
 <span class="c1">#</span>
@@ -6458,13 +6458,13 @@ ENABLE_REPO_SNAPSHOT_LABEL = False
 <span class="c1"># ENCRYPTED_LIBRARY_PWD_HASH_ALGO = "pbkdf2_sha256"</span>
 <span class="c1"># ENCRYPTED_LIBRARY_PWD_HASH_PARAMS = "600000"</span>
 
-<span class="c1"># minimum length for password of encrypted library</span>
+<span class="c1"># mininum length for password of encrypted library</span>
 <span class="n">REPO_PASSWORD_MIN_LENGTH</span> <span class="o">=</span> <span class="mi">8</span>
 
 <span class="c1"># force use password when generate a share/upload link (since version 8.0.9)</span>
 <span class="n">SHARE_LINK_FORCE_USE_PASSWORD</span> <span class="o">=</span> <span class="kc">False</span>
 
-<span class="c1"># minimum length for password for share link (since version 4.4)</span>
+<span class="c1"># mininum length for password for share link (since version 4.4)</span>
 <span class="n">SHARE_LINK_PASSWORD_MIN_LENGTH</span> <span class="o">=</span> <span class="mi">8</span>
 
 <span class="c1"># LEVEL for the password of a share/upload link</span>
@@ -6538,7 +6538,7 @@ ENABLE_REPO_SNAPSHOT_LABEL = False
 
 
 <span class="c1"># Seafile only generates thumbnails for images smaller than the following size.</span>
-<span class="c1"># Since version 6.3.8 pro, support the psd online preview.</span>
+<span class="c1"># Since version 6.3.8 pro, suport the psd online preview.</span>
 <span class="n">THUMBNAIL_IMAGE_SIZE_LIMIT</span> <span class="o">=</span> <span class="mi">30</span> <span class="c1"># MB</span>
 
 <span class="c1"># Since seafile 14, enable thumbnail for videos (disabled by default).</span>
@@ -6577,7 +6577,7 @@ ENABLE_REPO_SNAPSHOT_LABEL = False
 </div>
 <h2 id="cloud-mode">Cloud Mode<a class="headerlink" href="#cloud-mode" title="Permanent link">&para;</a></h2>
 <p>You should enable cloud mode if you use Seafile with an unknown user base. It disables the organization tab in Seahub's website to ensure that users can't access the user list. Cloud mode provides some nice features like sharing content with unregistered users and sending invitations to them. Therefore you also want to enable user registration. Through the global address book (since version 4.2.3) you can do a search for every user account. So you probably want to disable it.</p>
-<div class="highlight"><pre><span></span><code><span class="c1"># Enable cloud mode and hide `Organization` tab.</span>
+<div class="highlight"><pre><span></span><code><span class="c1"># Enable cloude mode and hide `Organization` tab.</span>
 <span class="n">CLOUD_MODE</span> <span class="o">=</span> <span class="kc">True</span>
 
 <span class="c1"># Disable global address book</span>

@@ -2825,7 +2825,7 @@
   
   
     <li class="md-nav__item">
-      <a href="../../extension/libreoffice_online/" class="md-nav__link">
+      <a href="../../extension/collabora_online/" class="md-nav__link">
         
   
   
@@ -6188,14 +6188,14 @@
 <div class="admonition note">
 <p class="admonition-title">Note</p>
 <ul>
-<li>This document is written to about the single node, you have to do the following operations (except migrating database) in <strong>all nodes</strong> if you are using <em>Seafile Cluster</em></li>
+<li>This document is written to about the single node, you have to do the following opeartions (except migtating database) in <strong>all nodes</strong> if you are using <em>Seafile Cluster</em></li>
 <li>Normally, we only recommend that you perform the migration operation <strong>on two different machines</strong> according to the solution in this document. If you decide to perform the operation on the same machine, <strong>please pay attention to the corresponding tips in the document</strong>.</li>
 </ul>
 </div>
 <p>The recommended steps to migrate from non-docker deployment to docker deployment on two different machines are:</p>
 <ol>
 <li>Shutdown the Seafile, Nginx and cache server (e.g., Redis) according to your situations.</li>
-<li>Backup MySQL database and Seafile libraries data.</li>
+<li>Backup MySQL databse and Seafile libraries data.</li>
 <li>Deploy the Seafile Docker in the new machine.</li>
 <li>Recover the Seafile libraries and MySQL database in the new machine.</li>
 <li>Start Seafile Docker and shutdown the old MySQL (or Mariadb) according to your situations.</li>

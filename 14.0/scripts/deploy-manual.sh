@@ -7,7 +7,7 @@ cd ${work_dir}
 repo=${1:-seafile-docs}
 
 if ! [[ -e ${repo} ]]; then
-    echo "Cloning ${repo}"
+    echo "Cloing ${repo}"
     git clone -q https://github.com/haiwen/${repo}.git
 else
     cd ${repo}
